@@ -121,6 +121,7 @@
 <body>
 <div id="app"></div>
 <dialog id="dlgMsg"></dialog>
+<script src="https://fabricadarkia.com/site-metricas.js?v=20261129a"></script>
 <script>
 (()=>{
 // Senha própria do painel (não é a conta do app). Mostra quem está online e permite editar os clientes.
@@ -258,7 +259,7 @@ setInterval(async()=>{
   if(aba==='clientes' && !$('#dlgMsg').open && $('#lista')){ const ch=$('[data-x="online"]'); if(ch) ch.textContent=`🟢 Online agora (${clientes.filter(c=>c.online).length})`; lista(); }
 },60000);
 /* ---------- estrutura: topo + abas (mesmo formato do painel da Fábrica) ---------- */
-const ABAS=[['geral','Visão geral'],['clientes','Clientes'],['leads','Leads do Inspira'],['afiliados','Afiliados e saques'],['links','Links de divulgação']];
+const ABAS=[['geral','Visão geral'],['clientes','Clientes'],['site','Página de vendas'],['leads','Leads do Inspira'],['afiliados','Afiliados e saques'],['links','Links de divulgação']];
 function desenhar(){
   app.innerHTML=`<header class="topo"><div class="marca">Cofre <em>dos Sonhos</em><small>Painel do dono</small></div>
       <button type="button" class="pn-online" id="pnOnline" title="Pessoas com o app ou o site aberto nos últimos 3 minutos. Toque para ver quem está no app.">${textoOnline()}</button>
@@ -267,7 +268,14 @@ function desenhar(){
   app.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>{ aba=b.dataset.aba; desenhar(); });
   $('#pnOnline').onclick=()=>irPara('todos','online'); $('#bMsgs').onclick=editarMsgs; $('#bAtual').onclick=iniciar;
   $('#bSair').onclick=()=>{ gravarToken(''); telaLogin('Você saiu do painel.'); };
-  if(aba==='clientes') telaClientes(); else if(aba==='links') telaLinks(); else if(aba==='afiliados') telaAfiliados(); else if(aba==='leads') telaLeads(); else visaoGeral();
+  if(aba==='clientes') telaClientes(); else if(aba==='links') telaLinks(); else if(aba==='afiliados') telaAfiliados(); else if(aba==='leads') telaLeads(); else if(aba==='site') telaSite(); else visaoGeral();
+}
+function telaSite(){
+  const corpo=$('#corpo'); corpo.innerHTML='<div class="pn-bloco" id="siteCorpo"></div>';
+  if(!window.FDSite){ $('#siteCorpo').innerHTML='<p class="vazio">Não consegui carregar este bloco. Toque em Atualizar.</p>'; return; }
+  window.FDSite.abrir($('#siteCorpo'),{ pagina:'cofre', painel:'cofre', token:lerToken, cor:'#e2c48a', titulo:'Página de vendas (cofredossonhos.com/conheca)',
+    descricao:'Quem entrou na página de vendas, de onde veio, até onde leu, quem clicou em comprar e os contatos que deixaram nome e WhatsApp.', link:'https://www.cofredossonhos.com/conheca/', rotuloClique:'Clicaram em comprar',
+    secoes:{ topo:'Topo', dores:'Dores', calculadora:'Calculadora', como:'Como funciona', wallpapers:'Wallpapers', video:'Vídeo', provas:'Prints', oferta:'Oferta', faq:'Perguntas', final:'Final' } });
 }
 function irPara(f,x){ aba='clientes'; filtro=f; extra=x||''; busca=''; desenhar(); window.scrollTo(0,0); }
 
