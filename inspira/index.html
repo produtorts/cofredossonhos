@@ -7,7 +7,7 @@
 <meta name="description" content="Do zero ao digital, sem aparecer. Tudo o que me tirou do zero num lugar só: The Vault, cursos, ferramentas com IA e wallpapers grátis do Inspira Diário.">
 <meta name="theme-color" content="#05070d">
 <meta property="og:title" content="Inspira Diário · Tudo o que me tirou do zero">
-<meta property="og:description" content="The Vault com preço de Black Friday, cursos, ferramentas com IA e 16 wallpapers grátis.">
+<meta property="og:description" content="The Vault com preço de Black Friday, cursos, ferramentas com IA e 25 wallpapers grátis.">
 <meta property="og:image" content="https://www.cofredossonhos.com/inspira/wall/legado-mini.webp">
 <link rel="icon" type="image/png" href="../icone-192-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,7 +492,7 @@ li em.novo{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;
       <span class="publi sobe"><i></i>Grátis · Garanta o seu</span>
       <div class="pack-topo">
         <div>
-          <h2 class="grande tit sobe revela"><span class="ouro">Pack Inspira Diário</span><span class="script"><span class="conta" data-conta="16">16</span> wallpapers em 4K. Grátis.</span></h2>
+          <h2 class="grande tit sobe revela"><span class="ouro">Pack Inspira Diário</span><span class="script"><span class="conta" data-conta="25">25</span> wallpapers em 4K. Grátis.</span></h2>
           <p class="lead sobe">O celular é a primeira coisa que você vê quando acorda e a última antes de dormir. <b>Que ele te lembre, todo dia, de quem você está se tornando.</b></p>
           <ul class="porque sobe">
             <li><b>Frases de fé, foco e disciplina</b> para quem constrói em silêncio e não pede licença.</li>
@@ -504,19 +504,19 @@ li em.novo{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;
         <div class="sobe">
           <form class="form so-bloq" id="formPack" novalidate>
             <h3>Liberar meu pack</h3>
-            <p>Coloque seu nome e WhatsApp e os 16 wallpapers são liberados na hora, aqui mesmo.</p>
+            <p>Coloque seu nome e WhatsApp e os 25 wallpapers são liberados na hora, aqui mesmo.</p>
             <label for="pNome">Seu nome</label>
             <input id="pNome" name="nome" autocomplete="given-name" maxlength="60" placeholder="Como você se chama?" required>
             <label for="pZap">WhatsApp com DDD</label>
             <input id="pZap" name="whatsapp" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(11) 99999-9999" required>
-            <button class="btn btn-ouro" type="submit" id="pEnviar">Liberar os 16 wallpapers</button>
+            <button class="btn btn-ouro" type="submit" id="pEnviar">Liberar os 25 wallpapers</button>
             <div class="erro" id="pErro" role="alert"></div>
             <small>Sem spam. Só avisos de wallpapers novos e novidades do Inspira.</small>
           </form>
           <div class="liberado">
             <div class="ok-topo">✓ Pack liberado. Toque em um wallpaper para baixar.</div>
             <div class="pack-acoes">
-              <a class="btn btn-ouro" href="pack-inspira-diario.zip" download data-ev="zip">Baixar todos (.zip · 18 MB)</a>
+              <a class="btn btn-ouro" href="pack-inspira-diario.zip" download data-ev="zip">Baixar todos (.zip · 26 MB)</a>
             </div>
             <p class="dica-ios" style="margin-top:14px">No iPhone: toque no wallpaper, ele abre em tela cheia. Segure o dedo na imagem e escolha <b>Salvar na Fotos</b>. Depois: Ajustes › Imagem de Fundo.</p>
           </div>
@@ -595,12 +595,13 @@ li em.novo{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;
 (function(){
   // ===== Wallpapers do pack grátis (para adicionar novos: coloque o .jpg e o -mini.webp em /wall e acrescente aqui; o primeiro aparece primeiro) =====
   var WALL=[
+    {a:'ninguem-segura',t:'Ninguém segura quem Deus escolheu'},{a:'quem-me-sustenta-e-deus',t:'Quem me sustenta é Deus'},{a:'leva-longe',t:'Estrada difícil leva longe'},{a:'quem-me-viu-cair',t:'Quem me viu cair'},{a:'discreto-no-processo',t:'Discreto no processo'},{a:'coragem',t:'Coragem'},{a:'deus-so-mostra',t:'Tem coisa que Deus só mostra'},{a:'quem-tem-fe-nao-afunda',t:'Quem tem fé não afunda'},{a:'decola',t:'Decola mesmo com o tempo fechado'},
     {a:'legado',t:'Legado'},{a:'ore-trabalhe-e-voe',t:'Ore, trabalhe e voe'},{a:'blindado-por-deus',t:'Blindado por Deus'},{a:'foco',t:'Foco'},
     {a:'silencio-estrategia',t:'Silêncio também é estratégia'},{a:'acima-de-tudo-deus',t:'Acima de tudo, Deus'},{a:'inabalavel',t:'Inabalável'},{a:'ninguem-viu-o-processo',t:'Ninguém viu o processo'},
     {a:'disciplina',t:'Disciplina'},{a:'visao',t:'Visão'},{a:'sem-plano-b',t:'Sem plano B'},{a:'lidere',t:'Lidere'},
     {a:'nao-pare',t:'Não pare'},{a:'subindo-em-silencio',t:'Subindo em silêncio'},{a:'sem-pressa',t:'Sem pressa'},{a:'constancia',t:'Constância'}
   ];
-  var NOVOS=0; // quantos do começo da lista levam o selo NOVO
+  var NOVOS=9; // quantos do começo da lista levam o selo NOVO
   var SB='https://rvkziyvihxweyrqnhuuh.supabase.co', CH='sb_publishable_LHIUAPcrjo-5A62OVVAe6w_qfPlIAjv';
   var pack=document.getElementById('pack'), gal=document.getElementById('galeria');
   function ler(k){try{return localStorage.getItem(k)}catch(e){return null}}
