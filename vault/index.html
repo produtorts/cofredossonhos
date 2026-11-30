@@ -264,7 +264,6 @@ section{padding:84px 0 10px}
 .rev.on{opacity:1;transform:none}
 #aviso{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:60;background:#14110a;border:1px solid var(--ouro);color:var(--ouro-cl);font-weight:700;font-size:14px;padding:12px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .3s;max-width:92vw;text-align:center}
 #aviso.on{transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){*:not(.faixa-trilho){animation:none!important;transition:none!important}#neve{display:none}.rev{opacity:1;transform:none}}
 /* 03/11 · topo enxuto: o vídeo aparece inteiro na primeira tela do celular e já começa a tocar sem som */
 .bf{padding:6px 10px;font-size:11.5px}
 .bf .relogio{font-size:13px;margin-left:6px}
@@ -386,7 +385,30 @@ section{padding:84px 0 10px}
 .recibo-sec .por-dia div{padding:18px;border-radius:16px;border:1px solid var(--linha);background:var(--card);text-align:center}
 .recibo-sec .por-dia b{display:block;font:400 30px var(--cond);color:var(--ouro-cl);letter-spacing:.5px}
 .recibo-sec .por-dia span{font-size:13.5px;color:var(--nevoa)}
-@media(prefers-reduced-motion:reduce){.flutua{animation:none}.porta .folha,.papel li,.papel .carimbo{transition:none}}
+
+/* páginas reais: abas + trilho arrastável (funciona no toque do iPhone) */
+.prr{max-width:1100px;margin:34px auto 0}
+.pr-abas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px}
+.pr-aba{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--linha,rgba(228,190,120,.14));background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.pr-aba img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid transparent}
+.pr-aba span{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.pr-aba b{font-size:14px}.pr-aba small{font-size:11px;opacity:.65}
+.pr-aba.on{background:rgba(228,190,120,.14);border-color:var(--ouro,#e4be78);transform:translateY(-2px)}
+.pr-aba.on img{border-color:var(--ouro,#e4be78)}
+.pr-trilho{display:none}.pr-trilho.on{display:block;animation:prEntra .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes prEntra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pr-desc{text-align:center;font-size:13px;opacity:.7;margin:16px 16px 14px}
+.pr-faixa{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:8px max(16px,calc(50% - 540px)) 18px;scrollbar-width:none;cursor:grab}
+.pr-faixa::-webkit-scrollbar{display:none}
+.pr-faixa.arrastando{cursor:grabbing;scroll-snap-type:none}
+.pr-post{flex:none;width:min(62vw,250px);margin:0;scroll-snap-align:center;border-radius:14px;overflow:hidden;background:#000;border:1px solid #222;box-shadow:0 18px 40px rgba(0,0,0,.55);transform:perspective(900px) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform .35s}
+.pr-post img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.pr-post figcaption{font-size:12px;font-weight:700;padding:8px 10px;opacity:.85}
+.pr-dica{text-align:center;font-size:12px;letter-spacing:3px;opacity:.45;margin:4px 0 0;animation:prDica 2.4s ease-in-out infinite}
+@keyframes prDica{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+/* imersão: barra de progresso da leitura e cartões que inclinam com o dedo/mouse */
+#progresso-leitura{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#a8752f,#ffe6aa,#e4be78);z-index:9999;pointer-events:none}
+.inclina3d{transition:transform .25s ease-out,opacity .8s;will-change:transform}
 </style>
 <!-- Meta Pixel · The Vault PRO -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2227309081333464');fbq('track','PageView');fbq('track','ViewContent',{content_name:'The Vault PRO',value:39.90,currency:'BRL'});</script>
@@ -394,7 +416,7 @@ section{padding:84px 0 10px}
 <body>
 <canvas id="neve" aria-hidden="true"></canvas>
 
-<div class="bf" id="bf"><b>BLACK FRIDAY</b> · R$ 39,90<span class="ate"> só até 30/11</span> <span class="relogio" data-relogio></span></div>
+<div class="bf" id="bf"><b>BLACK FRIDAY ESTENDIDA</b> · R$ 39,90<span class="ate"> só até 12/12</span> <span class="relogio" data-relogio></span></div>
 <header class="topo">
   <a class="logo" href="#"><img src="logo.svg" alt=""><span class="nome ouro">THE VAULT<small>ECOSSISTEMA DE VENDAS</small></span></a>
 </header>
@@ -411,15 +433,15 @@ section{padding:84px 0 10px}
         <div class="capa" id="vslPlay"><span class="play"><svg viewBox="0 0 24 24"><path fill="#140d03" d="M6 4l15 8-15 8z"/></svg></span><b>Assista com o som ligado</b></div>
       </div>
         <div class="flutua f1" aria-hidden="true"><i>🎬</i><span><b>Até 125 vídeos</b><small>com 15 gravações</small></span></div>
-        <div class="flutua f2" aria-hidden="true"><i>🎓</i><span><b>3 cursos + 43 aulas</b><small>Brasil, Espanha e IA</small></span></div>
+        <div class="flutua f2" aria-hidden="true"><i>🎓</i><span><b>4 cursos + 64 aulas</b><small>Brasil, Espanha, IA e Páginas</small></span></div>
         <div class="flutua f3" aria-hidden="true"><i>🖤</i><span><b>Página dark pronta</b><small>15 dias de Fábrica</small></span></div>
         <div class="flutua f4" aria-hidden="true"><i>💰</i><span><b>70% de comissão</b><small>no The Vault</small></span></div>
       </div>
       <p class="lead depois">A estrutura que faltava para você vender na internet sem aparecer e sem começar do zero: ferramentas prontas, um curso que transforma você em afiliado do ecossistema inteiro e comissão que se repete todo mês. Assista até o final.</p>
 
       <div class="dentro-num" aria-label="O que tem dentro do The Vault">
-        <div><b>3</b><span>cursos completos</span></div>
-        <div><b>43</b><span>aulas práticas</span></div>
+        <div><b>4</b><span>cursos completos</span></div>
+        <div><b>64</b><span>aulas práticas</span></div>
         <div><b>3</b><span>ferramentas liberadas</span></div>
         <div><b>70%</b><span>de comissão no curso</span></div>
       </div>
@@ -430,7 +452,7 @@ section{padding:84px 0 10px}
       </div>
     </div>
   </div>
-  <div class="faixa" aria-label="Sem aparecer, sem começar do zero, estrutura pronta"><div class="faixa-trilho" aria-hidden="true"><span>Sem aparecer<i>✦</i></span><span>3 cursos completos<i>✦</i></span><span>Ferramentas de IA<i>✦</i></span><span>70% de comissão<i>✦</i></span><span>Estrutura pronta<i>✦</i></span><span>Garantia de 7 dias<i>✦</i></span><span>Sem aparecer<i>✦</i></span><span>3 cursos completos<i>✦</i></span><span>Ferramentas de IA<i>✦</i></span><span>70% de comissão<i>✦</i></span><span>Estrutura pronta<i>✦</i></span><span>Garantia de 7 dias<i>✦</i></span></div></div>
+  <div class="faixa" aria-label="Sem aparecer, sem começar do zero, estrutura pronta"><div class="faixa-trilho" aria-hidden="true"><span>Sem aparecer<i>✦</i></span><span>4 cursos completos<i>✦</i></span><span>Ferramentas de IA<i>✦</i></span><span>70% de comissão<i>✦</i></span><span>Estrutura pronta<i>✦</i></span><span>Garantia de 7 dias<i>✦</i></span><span>Sem aparecer<i>✦</i></span><span>4 cursos completos<i>✦</i></span><span>Ferramentas de IA<i>✦</i></span><span>70% de comissão<i>✦</i></span><span>Estrutura pronta<i>✦</i></span><span>Garantia de 7 dias<i>✦</i></span></div></div>
 
   <div class="wrap">
     <!-- DOR -->
@@ -500,17 +522,15 @@ Fé • Mentalidade • Disciplina
 <a href="../inspira/">🔗 cofredossonhos.com/inspira</a></div>
           <div class="ig-bts"><span>Seguir</span><span>Mensagem</span></div>
           <div class="ig-dest">
-            <div><img src="../inspira/img/neve-1.jpg" alt="">Frases</div>
-            <div><img src="../inspira/img/carro-5.jpg" alt="">Wallpapers</div>
-            <div><img src="../inspira/img/casa-4.jpg" alt="">Cofre</div>
-            <div><img src="../inspira/img/p-treino.jpg" alt="">Rotina</div>
-            <div><img src="../inspira/img/neve-3.jpg" alt="">Sobre</div>
+            <div><img src="img/reais/id-6.webp" alt="">Frases</div>
+            <div><img src="img/reais/id-22.webp" alt="">Wallpapers</div>
+            <div><img src="img/reais/id-29.webp" alt="">Cofre</div>
+            <div><img src="img/reais/id-19.webp" alt="">Rotina</div>
+            <div><img src="img/reais/id-13.webp" alt="">Sobre</div>
           </div>
           <div class="ig-abas"><b>▦ Posts</b><span>▶ Reels</span><span>◫ Marcados</span></div>
           <div class="ig-grade">
-            <img src="../inspira/img/posts/01-t.jpg" alt="" loading="lazy"><img src="../inspira/img/posts/02-t.jpg" alt="" loading="lazy"><img src="../inspira/img/posts/03-t.jpg" alt="" loading="lazy">
-            <img src="../inspira/img/posts/04-t.jpg" alt="" loading="lazy"><img src="../inspira/img/posts/05-t.jpg" alt="" loading="lazy"><img src="../inspira/img/posts/06-t.jpg" alt="" loading="lazy">
-            <img src="../inspira/img/posts/07-t.jpg" alt="" loading="lazy"><img src="../inspira/img/posts/08-t.jpg" alt="" loading="lazy"><img src="../inspira/img/posts/09-t.jpg" alt="" loading="lazy">
+            <img src="img/reais/id-0.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-16.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-10.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-20.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-21.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-28.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-30.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-5.webp" alt="Post real do Inspira Diário" loading="lazy"><img src="img/reais/id-27.webp" alt="Post real do Inspira Diário" loading="lazy">
           </div>
         </div>
         <div class="ig-texto rev">
@@ -527,10 +547,24 @@ Fé • Mentalidade • Disciplina
         </div>
       </div>
       <div class="posts-faixa rev" aria-label="Posts do Inspira Diário">
-        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="../inspira/img/posts/01.jpg" alt="Post do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Silêncio também é estratégia.</p></article>
-        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="../inspira/img/posts/02.jpg" alt="Post do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Blindado por Deus. O resto é consequência.</p></article>
-        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="../inspira/img/posts/05.jpg" alt="Post do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Ninguém viu o processo. Todo mundo vai ver o resultado.</p></article>
-        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="../inspira/img/posts/08.jpg" alt="Post do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Enquanto uns correm sem direção, você caminha com propósito.</p></article>
+        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="img/reais/id-16.webp" alt="Post real do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Nasci pra vencer. E não pra desistir.</p></article>
+        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="img/reais/id-21.webp" alt="Post real do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Meu sonho custa mais que um tênis caro.</p></article>
+        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="img/reais/id-29.webp" alt="Post real do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Quem tem pressa explica. Quem tem rumo constrói.</p></article>
+        <article class="post-ig"><header><img src="../inspira/img/perfil.jpg" alt="">inspiradiariooficial</header><img src="img/reais/id-5.webp" alt="Post real do Inspira Diário" loading="lazy"><div class="acoes"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg></div><p><b>inspiradiariooficial</b> Trabalha enquanto eles dormem.</p></article>
+      </div>
+    </section>
+
+    <!-- PÁGINAS REAIS (posts publicados de verdade) -->
+    <section id="paginas-reais" data-sec="paginas-reais">
+      <div class="centro rev">
+        <span class="sobre">Posts reais, publicados no Instagram</span>
+        <h2 class="titulo">Nada de imagem de exemplo.<br><span class="ouro">Isso já está no ar.</span></h2>
+        <p class="lead" style="margin:14px auto 0">São páginas do nosso ecossistema, cada uma num formato diferente, todas feitas com as ferramentas que você recebe. Toque numa página e arraste os posts para o lado.</p>
+      </div>
+      <div class="prr rev">
+        <div class="pr-abas" role="tablist"><button type="button" class="pr-aba on" data-pr="inspira" role="tab" aria-selected="true"><img src="img/reais/av-inspiradiario.webp" alt=""><span><b>Inspira Diário</b><small>@inspiradiariooficial</small></span></button><button type="button" class="pr-aba" data-pr="pontofinal" role="tab" aria-selected="false"><img src="img/reais/av-pontofinal.webp" alt=""><span><b>Ponto Final</b><small>@pontofinal.of</small></span></button><button type="button" class="pr-aba" data-pr="satisfatorio" role="tab" aria-selected="false"><img src="img/reais/av-satisfatoriogg.webp" alt=""><span><b>Satisfatório</b><small>@satisfatoriogg</small></span></button></div>
+        <div class="pr-trilho on" data-pr-t="inspira" aria-label="Posts reais de Inspira Diário"><p class="pr-desc">Fé, mentalidade e riqueza · personagem sem rosto</p><div class="pr-faixa"><figure class="pr-post"><img src="img/reais/id-16.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-21.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-10.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-29.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-5.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-28.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-20.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-30.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-2.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-25.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-7.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure><figure class="pr-post"><img src="img/reais/id-23.webp" alt="Post real de Inspira Diário" loading="lazy"><figcaption>@inspiradiariooficial</figcaption></figure></div></div><div class="pr-trilho" data-pr-t="pontofinal" aria-label="Posts reais de Ponto Final"><p class="pr-desc">Relacionamento e verdades · formato das páginas dark</p><div class="pr-faixa"><figure class="pr-post"><img src="img/reais/pf-10.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-13.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-12.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-9.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-4.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-5.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-3.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-14.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-15.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-17.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-18.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure><figure class="pr-post"><img src="img/reais/pf-16.webp" alt="Post real de Ponto Final" loading="lazy"><figcaption>@pontofinal.of</figcaption></figure></div></div><div class="pr-trilho" data-pr-t="satisfatorio" aria-label="Posts reais de Satisfatório"><p class="pr-desc">Notícias, achadinhos e memes · posta com as suas fotos</p><div class="pr-faixa"><figure class="pr-post"><img src="img/reais/sa-16.webp" alt="Post real de Satisfatório" loading="lazy"><figcaption>@satisfatoriogg</figcaption></figure><figure class="pr-post"><img src="img/reais/sa-18.webp" alt="Post real de Satisfatório" loading="lazy"><figcaption>@satisfatoriogg</figcaption></figure><figure class="pr-post"><img src="img/reais/sa-28.webp" alt="Post real de Satisfatório" loading="lazy"><figcaption>@satisfatoriogg</figcaption></figure><figure class="pr-post"><img src="img/reais/sa-29.webp" alt="Post real de Satisfatório" loading="lazy"><figcaption>@satisfatoriogg</figcaption></figure><figure class="pr-post"><img src="img/reais/sa-11.webp" alt="Post real de Satisfatório" loading="lazy"><figcaption>@satisfatoriogg</figcaption></figure></div></div>
+        <p class="pr-dica">← arraste →</p>
       </div>
     </section>
 
@@ -546,7 +580,7 @@ Fé • Mentalidade • Disciplina
         <div class="cofre rev"><img src="vid/video-final.jpg" alt="" loading="lazy"><span class="num">02</span><div class="info"><span class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Vídeos em escala<br><span class="ouro">7 dias de Frankenstein</span></b><small>15 gravações viram até 125 vídeos para o TikTok Shop</small></div></div>
         <div class="cofre rev"><img src="img/fd-minha-pagina.jpg" alt="" loading="lazy"><span class="num">03</span><div class="info"><span class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Curso Máquina<br><span class="ouro">de Afiliados</span></b><small>7 módulos, 43 aulas práticas</small></div></div>
         <div class="cofre rev"><img src="img/cofre-inicio.jpg" alt="" loading="lazy"><span class="num">04</span><div class="info"><span class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>App financeiro<br><span class="ouro">30 dias de Premium</span></b><small>Seus prints viram conteúdo que vende</small></div></div>
-        <div class="cofre rev"><img src="img/cofre-plano.jpg" alt="" loading="lazy"><span class="num">05</span><div class="info"><span class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>3 cursos<br><span class="ouro">inclusos</span></b><small>TikTok Shop Brasil, Espanha e Personagens com IA</small></div></div>
+        <div class="cofre rev"><img src="img/cofre-plano.jpg" alt="" loading="lazy"><span class="num">05</span><div class="info"><span class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>4 cursos<br><span class="ouro">inclusos</span></b><small>TikTok Shop Brasil, Espanha, Personagens com IA e Páginas que Pagam</small></div></div>
         <div class="cofre rev"><img src="../inspira/img/posts/05-t.jpg" alt="" loading="lazy"><span class="num">06</span><div class="info"><span class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Comissão em<br><span class="ouro">todo o ecossistema</span></b><small>70% no The Vault + comissão todo mês nas ferramentas</small></div></div>
       </div>
     </section>
@@ -563,7 +597,7 @@ Fé • Mentalidade • Disciplina
       <div class="portas">
         <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 1"><div class="dentro"><span class="tag">Caminho 1</span><h3>TikTok Shop <span class="ouro">Brasil</span></h3><p>Vender produtos de outras lojas pelos seus vídeos, sem estoque e sem entregar nada.</p><span class="usa">Curso TikTok Shop do Zero + 7 dias de Frankenstein</span></div><div class="folha"><div class="roda"><span>1</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
         <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 2"><div class="dentro"><span class="tag">Caminho 2</span><h3>Vender em <span class="ouro">euro</span></h3><p>O TikTok Shop na Espanha: um público novo, com menos gente disputando.</p><span class="usa">Curso completo TikTok Shop na Espanha</span></div><div class="folha"><div class="roda"><span>2</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
-        <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 3"><div class="dentro"><span class="tag">Caminho 3</span><h3>Página <span class="ouro">sem rosto</span></h3><p>Uma página dark com identidade própria que posta todo dia, sem você aparecer.</p><span class="usa">15 dias de Fábrica Dark</span></div><div class="folha"><div class="roda"><span>3</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
+        <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 3"><div class="dentro"><span class="tag">Caminho 3</span><h3>Página <span class="ouro">sem rosto</span></h3><p>Uma página dark com identidade própria que posta todo dia, sem você aparecer.</p><span class="usa">Curso Páginas que Pagam + 15 dias de Fábrica Dark</span></div><div class="folha"><div class="roda"><span>3</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
         <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 4"><div class="dentro"><span class="tag">Caminho 4</span><h3>Personagens <span class="ouro">com IA</span></h3><p>Criar um influenciador virtual que faz o conteúdo no seu lugar.</p><span class="usa">Curso Personagens com IA</span></div><div class="folha"><div class="roda"><span>4</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
         <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 5"><div class="dentro"><span class="tag">Caminho 5</span><h3>Afiliado <span class="ouro">do time</span></h3><p>Indicar o que você já usa: 70% no The Vault e comissão todo mês nas ferramentas.</p><span class="usa">Curso Máquina de Afiliados · 43 aulas</span></div><div class="folha"><div class="roda"><span>5</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
         <div class="porta" tabindex="0" role="button" aria-label="Abrir o caminho 6"><div class="dentro"><span class="tag">Caminho 6</span><h3>O mais <span class="ouro">fácil de indicar</span></h3><p>O Cofre dos Sonhos: preço baixo, público enorme e um visual que se explica sozinho.</p><span class="usa">30 dias de Cofre Premium</span></div><div class="folha"><div class="roda"><span>6</span></div><i class="trava"></i><span class="rot">Toque para abrir</span></div></div>
@@ -664,7 +698,7 @@ Fé • Mentalidade • Disciplina
         <span class="sobre">Por que só R$ 39,90?</span>
         <h2 class="titulo">Estamos formando<br><span class="ouro">o time do The Vault</span></h2>
         <p>Nesta Black Friday a gente prefere ter muita gente dentro, usando as ferramentas e vendendo junto, do que ganhar mais em cada venda. Quem entra agora começa com a estrutura completa, aprende a vender o ecossistema inteiro e cresce com ele.</p>
-        <p><b style="color:var(--ouro-cl)">Essa condição vale só até 30/11, às 23h59.</b></p>
+        <p><b style="color:var(--ouro-cl)">Essa condição vale só até 12/12, às 23h59.</b></p>
         <div class="paraquem">
           <div><h3 class="ouro">É para você se</h3><ul><li>já criou perfis e não vendeu</li><li>quer renda extra sem mostrar o rosto</li><li>quer vender no TikTok Shop com constância</li><li>tem uma página parada e quer fazer ela vender</li><li>quer comissão que se repete todo mês</li></ul></div>
           <div><h3 style="color:var(--nevoa)">Não é para você se</h3><ul><li>procura dinheiro rápido sem trabalhar</li><li>não pretende postar com constância</li><li>quer só assistir aula e não fazer as tarefas</li></ul></div>
@@ -686,6 +720,7 @@ Fé • Mentalidade • Disciplina
           <li data-v="29700"><span>Curso Máquina de Afiliados<small>7 módulos e 43 aulas</small></span><em>R$ 297,00</em></li>
           <li data-v="19700"><span>Curso TikTok Shop do Zero</span><em>R$ 197,00</em></li>
           <li data-v="9700"><span>Curso Personagens com IA</span><em>R$ 97,00</em></li>
+          <li data-v="19700"><span>Curso Páginas que Pagam<small>8 módulos e 21 aulas · novo</small></span><em>R$ 197,00</em></li>
           <li data-v="0"><span>Curso TikTok Shop na Espanha<small>vendido em euro</small></span><em>49 €</em></li>
           <li data-v="2395"><span>Fábrica Dark · 15 dias<small>assinatura de R$ 47,90 por mês</small></span><em>R$ 23,95</em></li>
           <li data-v="1118"><span>Frankenstein · 7 dias<small>plano Essencial de R$ 47,90 por mês</small></span><em>R$ 11,18</em></li>
@@ -694,7 +729,7 @@ Fé • Mentalidade • Disciplina
         </ul>
         <div class="soma"><span>Separado, daria</span><s id="reciboTotal">R$ 0,00</s></div>
         <div class="paga"><span>Você paga</span><b>R$ 39,90</b></div>
-        <div class="carimbo">94% OFF<small>ATÉ 30/11</small></div>
+        <div class="carimbo">95% OFF<small>ATÉ 12/12</small></div>
         <p class="rodape">Pagamento único. Garantia incondicional de 7 dias: entrou e não gostou, devolvemos 100% do valor.</p>
       </div>
       <div class="por-dia">
@@ -716,18 +751,18 @@ Fé • Mentalidade • Disciplina
           <li><span><b>Fábrica Dark por 15 dias</b>: a sua página com identidade, posts, carrosséis e Reels prontos</span></li>
           <li><span><b>Frankenstein por 7 dias</b>: Radar de produtos, modelagem de vídeos que vendem e até 125 vídeos por gravação</span></li>
           <li><span><b>30 dias de Premium no Cofre dos Sonhos</b> para gerar os seus prints e stories</span></li>
-          <li><span><b>3 cursos completos</b>: TikTok Shop do Zero, TikTok Shop na Espanha e Personagens com IA</span></li>
+          <li><span><b>4 cursos completos</b>: TikTok Shop do Zero, TikTok Shop na Espanha, Personagens com IA e <b>Páginas que Pagam</b> (8 módulos e 21 aulas para criar a página sem rosto que gera dinheiro)</span></li>
           <li><span><b>Afiliação em todo o ecossistema</b>: 70% no The Vault e comissão todo mês na Fábrica, no Frankenstein e no Cofre</span></li>
           <li><span><b>Roteiros prontos</b> de ganchos, legendas e directs para cada produto</span></li>
         </ul>
         <span class="selo-bf">Oferta de Black Friday</span>
-        <div class="de" style="text-decoration:none">Tudo o que vem dentro, comprado separado: <s>R$ 699,90</s></div>
+        <div class="de" style="text-decoration:none">Tudo o que vem dentro, comprado separado: <s>R$ 834,03 + 49 €</s></div>
         <div class="por ouro"><small>R$</small>39,90</div>
-        <div class="pagamento">Pagamento único · acesso imediato<br><b style="color:var(--ouro-cl)">Valor promocional válido até 30/11, às 23h59.</b></div>
+        <div class="pagamento">Pagamento único · acesso imediato<br><b style="color:var(--ouro-cl)">Valor promocional válido até 12/12, às 23h59.</b></div>
         <div class="cont-oferta" id="contOferta"><div><b data-d>00</b><small>dias</small></div><div><b data-h>00</b><small>horas</small></div><div><b data-m>00</b><small>min</small></div><div><b data-s>00</b><small>seg</small></div></div>
         <a class="btn btn-ouro pulsa btn-bloco" style="max-width:520px" data-entrar href="#">Garantir minha chave agora</a>
         <div class="garantia"><span class="selo7">7<small>DIAS</small></span><span>Garantia incondicional de 7 dias. Entrou e não gostou, devolvemos 100% do valor.</span></div>
-        <p class="nota-peq">Valores cheios separados: Curso Máquina de Afiliados R$ 297, TikTok Shop do Zero R$ 197, Personagens com IA R$ 97, TikTok Shop na Espanha 49 €, 15 dias de Fábrica Dark (R$ 23,95 de R$ 47,90/mês), 7 dias de Frankenstein (R$ 11,18 do plano de R$ 47,90/mês) e 30 dias de Cofre Premium (R$ 10,90). Somando, passa de R$ 699,90.</p>
+        <p class="nota-peq">Valores cheios separados: Curso Máquina de Afiliados R$ 297, TikTok Shop do Zero R$ 197, Personagens com IA R$ 97, Páginas que Pagam R$ 197, TikTok Shop na Espanha 49 €, 15 dias de Fábrica Dark (R$ 23,95 de R$ 47,90/mês), 7 dias de Frankenstein (R$ 11,18 do plano de R$ 47,90/mês) e 30 dias de Cofre Premium (R$ 10,90). Somando, dá R$ 834,03 + 49 €.</p>
       </div>
     </section>
 
@@ -788,8 +823,8 @@ Fé • Mentalidade • Disciplina
   const MSG = 'Olá! Vim pela página do The Vault e quero garantir a minha chave de acesso ao ecossistema. Como faço?';
 
   const $=s=>document.querySelector(s);
-  // contagem regressiva real da Black Friday (até 30/11/2026 23:59:59, horário de Brasília)
-  const FIM_BF=new Date('2026-11-30T23:59:59-03:00').getTime();
+  // contagem regressiva real da Black Friday (até 12/12/2026 23:59:59, horário de Brasília)
+  const FIM_BF=new Date('2026-12-12T23:59:59-03:00').getTime();
   const z=n=>String(n).padStart(2,'0');
   function relogio(){ let t=Math.max(0,FIM_BF-Date.now()); const d=Math.floor(t/864e5); t%=864e5; const h=Math.floor(t/36e5); t%=36e5; const m=Math.floor(t/6e4); const s=Math.floor(t%6e4/1e3);
     document.querySelectorAll('[data-relogio]').forEach(el=>el.innerHTML=`<span>${z(d)}d</span><span>${z(h)}h</span><span>${z(m)}m</span><span>${z(s)}s</span>`);
@@ -856,7 +891,7 @@ Fé • Mentalidade • Disciplina
 <script>
 // portas que abrem sozinhas ao aparecer (e com toque), e o recibo que soma item por item
 (()=>{
-  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduz = false; // animações sempre ligadas (no iPhone com "Reduzir movimento" também)
   const portas=[...document.querySelectorAll('.porta')];
   portas.forEach(p=>{ const abre=()=>p.classList.toggle('aberta'); p.addEventListener('click',abre); p.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(); } }); });
   // cada porta abre quando aparece na tela (as que aparecem juntas abrem uma depois da outra)
@@ -881,5 +916,40 @@ Fé • Mentalidade • Disciplina
 })();
 </script>
 <script src="rastreio.js?v=2" data-pagina="vault" defer></script>
+
+<script>
+/* Páginas reais (abas + arrastar) e efeitos de imersão. Sem checar "Reduzir movimento": no iPhone fica tudo animado. */
+(function(){
+  var abas=document.querySelectorAll('.pr-aba'), tr=document.querySelectorAll('.pr-trilho');
+  abas.forEach(function(b){ b.addEventListener('click',function(){
+    abas.forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-selected',x===b?'true':'false'); });
+    tr.forEach(function(t){ t.classList.toggle('on',t.getAttribute('data-pr-t')===b.getAttribute('data-pr')); });
+    var f=document.querySelector('.pr-trilho.on .pr-faixa'); if(f){ f.scrollLeft=0; curva(f); }
+  }); });
+  // arrastar com o mouse no computador (no celular o próprio dedo rola)
+  function curva(f){ var r=f.getBoundingClientRect(), c=r.left+r.width/2; f.querySelectorAll('.pr-post').forEach(function(p){ var q=p.getBoundingClientRect(), d=(q.left+q.width/2-c)/r.width; p.style.setProperty('--ry',(d*-26).toFixed(2)+'deg'); p.style.setProperty('--sc',(1-Math.min(Math.abs(d),.6)*.12).toFixed(3)); }); }
+  document.querySelectorAll('.pr-faixa').forEach(function(f){
+    var desce=false, x0=0, s0=0, moveu=false;
+    f.addEventListener('mousedown',function(e){ desce=true; moveu=false; x0=e.pageX; s0=f.scrollLeft; f.classList.add('arrastando'); });
+    window.addEventListener('mouseup',function(){ if(desce){ desce=false; f.classList.remove('arrastando'); } });
+    f.addEventListener('mousemove',function(e){ if(!desce) return; var dx=e.pageX-x0; if(Math.abs(dx)>3) moveu=true; f.scrollLeft=s0-dx; });
+    f.addEventListener('click',function(e){ if(moveu){ e.preventDefault(); e.stopPropagation(); } },true);
+    f.addEventListener('scroll',function(){ requestAnimationFrame(function(){ curva(f); }); },{passive:true});
+    curva(f);
+  });
+  // barra de progresso da leitura
+  var b=document.createElement('div'); b.id='progresso-leitura'; document.body.appendChild(b);
+  function prog(){ var h=document.documentElement, m=h.scrollHeight-innerHeight; b.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'; }
+  addEventListener('scroll',function(){ requestAnimationFrame(prog); },{passive:true}); prog();
+  // cartões que inclinam (mouse no computador, toque no celular)
+  document.querySelectorAll('.cofre,.porta,.post-ig,.ganho,.ato').forEach(function(c){ if(c.classList.contains('inclina')) return;
+    c.classList.add('inclina3d');
+    function mexe(x,y){ var r=c.getBoundingClientRect(), px=(x-r.left)/r.width-.5, py=(y-r.top)/r.height-.5; c.style.transform='perspective(900px) rotateX('+(-py*8).toFixed(2)+'deg) rotateY('+(px*10).toFixed(2)+'deg)'; }
+    c.addEventListener('mousemove',function(e){ mexe(e.clientX,e.clientY); });
+    c.addEventListener('touchmove',function(e){ var t=e.touches[0]; if(t) mexe(t.clientX,t.clientY); },{passive:true});
+    ['mouseleave','touchend','touchcancel'].forEach(function(ev){ c.addEventListener(ev,function(){ c.style.transform=''; }); });
+  });
+})();
+</script>
 </body>
 </html>
