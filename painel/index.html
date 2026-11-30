@@ -572,7 +572,7 @@ function abrirConversa(c){
     <h3>Mensagem (pode ajustar antes de enviar)</h3><textarea id="txt">${esc(montarMsg(c))}</textarea>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="b" id="cx">Cancelar</button><button class="b zap" id="ok">Abrir no WhatsApp</button></div>`;
   d.showModal(); $('#cx').onclick=()=>d.close();
-  $('#ok').onclick=()=>{ window.open(`https://wa.me/${c.whatsapp}?text=${encodeURIComponent($('#txt').value)}`,'_blank','noopener'); d.close(); };
+  $('#ok').onclick=()=>{ window.open((/Android|iPhone|iPad/i.test(navigator.userAgent)?"https://wa.me/"+c.whatsapp+"?text=":"https://web.whatsapp.com/send?phone="+c.whatsapp+"&text=")+encodeURIComponent($('#txt').value),'_blank','noopener'); d.close(); };
 }
 function editarMsgs(){
   const d=$('#dlgMsg'), m=lerMsgs();
