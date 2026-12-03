@@ -44,6 +44,7 @@ textarea:focus{border-color:var(--ouro)}
 .link .d{margin-top:6px;font-size:13px;color:var(--mut);line-height:1.45}
 .duo{display:flex;gap:8px}
 .duo .btn{margin-top:10px;padding:12px;font-size:14.5px}
+.comprar{display:block;margin:0 0 16px;font-size:13.5px;color:var(--mut);text-decoration:none}.comprar b{color:var(--ouro)}
 .aviso{margin-top:18px;font-size:13.5px;color:var(--mut);line-height:1.55}
 .aviso b{color:var(--txt)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--verde);color:#06240f;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;transition:.25s;pointer-events:none;white-space:nowrap}
@@ -52,6 +53,7 @@ textarea:focus{border-color:var(--ouro)}
 </head>
 <body>
 <main>
+  <a class="comprar" id="comprar" href="/">Veio conhecer o produto? <b>Ver a página →</b></a>
   <span class="tag">Área do afiliado</span>
   <h1>Pegue o seu <span>link certo</span> em 10 segundos</h1>
   <p class="sub">O link que a Kiwify mostra leva para a página de vendas, mas o seu código se perde no caminho e a venda pode cair sem a sua comissão. Cole o seu link da Kiwify aqui e receba o link que garante que a venda é sua.</p>
@@ -154,6 +156,8 @@ textarea:focus{border-color:var(--ouro)}
       function velho(){ var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); feito(); } catch (e) { toast('Segure o link e copie'); } ta.remove(); }
     });
   });
+  // quem caiu aqui sem ser afiliado (ex.: link copiado errado) vai para a página do produto deste site
+  try { $('comprar').href = /cofredossonhos/.test(location.host) ? '/vault/' : /fabricadarkia/.test(location.host) ? '/paginasquepagam/' : '/'; } catch (e) {}
   // link aberto já com ?link=... (ex.: mandado pelo suporte) gera direto
   try { var q0 = new URLSearchParams(location.search).get('link'); if (q0) { $('entrada').value = q0; gerar(); } } catch (e) {}
 })();
