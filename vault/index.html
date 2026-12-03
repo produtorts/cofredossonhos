@@ -888,8 +888,14 @@ Fé • Mentalidade • Disciplina
 
 
   // leva a origem do anúncio (utm, src, fbclid) até o checkout da Kiwify, para saber qual anúncio vendeu
+  // afiliado: o código (afid) que chega no link fica guardado 30 dias (mesmo prazo do cookie da Kiwify)
+  // e vai junto para o checkout, senão a Kiwify não sabe de quem foi a venda
+  function afidGuardado(){ try{ const q=new URLSearchParams(location.search); const novo=(q.get('afid')||'').trim();
+    if(/^[A-Za-z0-9_-]{4,40}$/.test(novo)){ localStorage.setItem('tv-afid', JSON.stringify({v:novo,t:Date.now()})); return novo; }
+    const g=JSON.parse(localStorage.getItem('tv-afid')||'null'); if(g && g.v && Date.now()-g.t < 30*864e5) return g.v; }catch(_){} return ''; }
   function checkoutComOrigem(){ try{ const u=new URL(LINK_CHECKOUT); const q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'].forEach(k=>{ const v=q.get(k); if(v && !u.searchParams.has(k)) u.searchParams.set(k,v); });
+    const af=afidGuardado(); if(af && !u.searchParams.has('afid')) u.searchParams.set('afid',af);
     return u.toString(); }catch(_){ return LINK_CHECKOUT; } }
 
   // botões de entrar
