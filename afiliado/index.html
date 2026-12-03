@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pegue seu link de afiliado</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#141418;--line:#26262d;--txt:#f2f0ea;--mut:#a3a19a;--ouro:#e3b65c;--verde:#3ddc84;--verm:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:28px 16px 60px;background:radial-gradient(900px 500px at 50% -120px,rgba(227,182,92,.16),transparent 70%),var(--bg)}
+main{max-width:560px;margin:0 auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);border:1px solid rgba(227,182,92,.35);border-radius:99px;padding:6px 12px}
+h1{font-size:30px;line-height:1.12;font-weight:800;margin:14px 0 10px;letter-spacing:-.02em}
+h1 span{color:var(--ouro)}
+.sub{color:var(--mut);font-size:15.5px;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.passo{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 28px;height:28px;border-radius:50%;background:rgba(227,182,92,.14);color:var(--ouro);font-weight:800;display:grid;place-items:center;font-size:14px}
+.passo h2{font-size:16px;font-weight:800;margin-bottom:4px}
+.passo p{color:var(--mut);font-size:14px;line-height:1.5}
+.caminho{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.caminho b{font-size:12.5px;font-weight:700;background:#1d1d23;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--txt)}
+textarea{width:100%;min-height:86px;margin-top:12px;background:#0f0f12;border:1px solid var(--line);border-radius:12px;color:var(--txt);font:500 15px/1.4 Manrope,sans-serif;padding:12px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--ouro)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:14px;font:800 15.5px Manrope,sans-serif;cursor:pointer;text-decoration:none;margin-top:12px}
+.btn-ouro{background:linear-gradient(180deg,#f0c873,#d9a648);color:#1a1405}
+.btn-sec{background:#1d1d23;color:var(--txt);border:1px solid var(--line)}
+.erro{display:none;margin-top:12px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.35);color:#ffc9c9;border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+.res{display:none}
+.ok{display:flex;gap:10px;align-items:center;color:var(--verde);font-weight:800;font-size:15px}
+.prod{margin-top:6px;color:var(--mut);font-size:14px}
+.prod b{color:var(--txt)}
+.escolha{display:none;margin-top:12px;gap:8px}
+.escolha button{flex:1;background:#1d1d23;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px 8px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.link{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#0f0f12}
+.link .t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.link .t i{font-style:normal;font-size:11px;color:#1a1405;background:var(--ouro);border-radius:99px;padding:3px 8px;letter-spacing:.04em}
+.link .u{margin-top:8px;font-size:14.5px;font-weight:600;word-break:break-all;color:var(--txt);line-height:1.45}
+.link .d{margin-top:6px;font-size:13px;color:var(--mut);line-height:1.45}
+.duo{display:flex;gap:8px}
+.duo .btn{margin-top:10px;padding:12px;font-size:14.5px}
+.aviso{margin-top:18px;font-size:13.5px;color:var(--mut);line-height:1.55}
+.aviso b{color:var(--txt)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--verde);color:#06240f;font-weight:800;font-size:14px;padding:11px 18px;border-radius:99px;transition:.25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Área do afiliado</span>
+  <h1>Pegue o seu <span>link certo</span> em 10 segundos</h1>
+  <p class="sub">O link que a Kiwify mostra leva para a página de vendas, mas o seu código se perde no caminho e a venda pode cair sem a sua comissão. Cole o seu link da Kiwify aqui e receba o link que garante que a venda é sua.</p>
+
+  <section class="card">
+    <div class="passo"><span class="num">1</span><div>
+      <h2>Copie o seu link na Kiwify</h2>
+      <p>Qualquer link seu serve (página de vendas ou checkout), desde que tenha sido copiado da sua conta de afiliado.</p>
+      <div class="caminho"><b>Produtos</b><b>Minhas afiliações</b><b>[…] no produto</b><b>Ver links</b></div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <div class="passo"><span class="num">2</span><div style="flex:1;min-width:0">
+      <h2>Cole aqui</h2>
+      <p>Pode colar o link inteiro, do jeito que veio.</p>
+    </div></div>
+    <textarea id="entrada" placeholder="Ex.: https://kiwify.app/B2ECIVG?afid=seuCodigo" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button class="btn btn-ouro" id="gerar" type="button">Gerar meu link certo</button>
+    <div class="erro" id="erro"></div>
+    <div class="escolha" id="escolha"></div>
+  </section>
+
+  <section class="card res" id="res">
+    <div class="ok">✓ Seu link está pronto</div>
+    <p class="prod" id="prod"></p>
+
+    <div class="link">
+      <div class="t">Link da página de vendas <i>Recomendado</i></div>
+      <div class="u" id="uPagina"></div>
+      <p class="d">Use na bio e nos posts. A pessoa vê a página completa (que convence mais) e a venda fica com você por 60 dias, mesmo se ela voltar depois.</p>
+      <div class="duo"><button class="btn btn-ouro" data-copiar="uPagina" type="button">Copiar</button><a class="btn btn-sec" id="aPagina" target="_blank" rel="noopener">Testar</a></div>
+    </div>
+
+    <div class="link">
+      <div class="t">Link direto do checkout</div>
+      <div class="u" id="uCheckout"></div>
+      <p class="d">Para quem já está decidido (no direct, por exemplo): abre direto o pagamento, com o seu código.</p>
+      <div class="duo"><button class="btn btn-sec" data-copiar="uCheckout" type="button">Copiar</button><a class="btn btn-sec" id="aCheckout" target="_blank" rel="noopener">Testar</a></div>
+    </div>
+
+    <p class="aviso"><b>Importante:</b> troque o link da sua bio por esse novo. O seu código é <b id="codigo"></b>: ele aparece no fim dos dois links, e é por ele que a Kiwify sabe que a venda é sua.</p>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+  // produtos com página de vendas própria (o código do link da Kiwify diz qual é)
+  var PRODUTOS = [
+    { nome: 'The Vault PRO', codigos: ['B2ECIVG', '6U9KuEC'], pagina: 'https://www.cofredossonhos.com/vault/', checkout: 'https://pay.kiwify.com.br/6U9KuEC' },
+    { nome: 'Páginas que Pagam', codigos: ['iNgFKUI', 'hBDsXU6'], pagina: 'https://fabricadarkia.com/paginasquepagam/', checkout: 'https://pay.kiwify.com.br/hBDsXU6' }
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var afidAtual = '';
+
+  function erro(msg){ var e = $('erro'); e.innerHTML = msg; e.style.display = msg ? 'block' : 'none'; if (msg) $('res').style.display = 'none'; }
+  function produtoDoTexto(t){
+    for (var i = 0; i < PRODUTOS.length; i++) for (var j = 0; j < PRODUTOS[i].codigos.length; j++)
+      if (new RegExp('/' + PRODUTOS[i].codigos[j] + '(?![A-Za-z0-9])').test(t)) return PRODUTOS[i];
+    return null;
+  }
+  function mostrar(p){
+    var pag = p.pagina + '?afid=' + encodeURIComponent(afidAtual), chk = p.checkout + '?afid=' + encodeURIComponent(afidAtual);
+    $('escolha').style.display = 'none';
+    $('prod').innerHTML = 'Produto: <b>' + p.nome + '</b>';
+    $('uPagina').textContent = pag; $('aPagina').href = pag;
+    $('uCheckout').textContent = chk; $('aCheckout').href = chk;
+    $('codigo').textContent = afidAtual;
+    $('res').style.display = 'block';
+    setTimeout(function(){ $('res').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+  function gerar(){
+    var t = ($('entrada').value || '').trim();
+    // link embrulhado (ex.: o do Instagram, l.instagram.com/?u=...) vem codificado: abre até 3 camadas
+    for (var k = 0; k < 3 && /%[0-9A-F]{2}/i.test(t); k++) { try { t = decodeURIComponent(t); } catch (e) { break; } }
+    $('escolha').style.display = 'none';
+    if (!t) return erro('Cole o seu link da Kiwify no campo acima.');
+    var m = t.match(/[?&#]afid=([A-Za-z0-9_-]{4,40})/i);
+    if (!m) return erro('Esse link não tem o seu código de afiliado (a parte <b>afid=</b>). Copie o link pela sua conta de afiliado na Kiwify: <b>Produtos › Minhas afiliações › […] › Ver links</b>. Se você ainda não é afiliado, peça a afiliação primeiro.');
+    afidAtual = m[1]; erro('');
+    var p = produtoDoTexto(t);
+    if (p) return mostrar(p);
+    // não deu para saber o produto pelo link: a pessoa escolhe
+    var box = $('escolha'); box.innerHTML = '';
+    var q = document.createElement('p'); q.className = 'sub'; q.style.cssText = 'width:100%;font-size:14px;margin-bottom:2px'; q.textContent = 'De qual produto é esse link?';
+    box.appendChild(q);
+    PRODUTOS.forEach(function(pp){ var b = document.createElement('button'); b.type = 'button'; b.textContent = pp.nome; b.onclick = function(){ mostrar(pp); }; box.appendChild(b); });
+    box.style.display = 'flex'; box.style.flexWrap = 'wrap';
+  }
+  $('gerar').onclick = gerar;
+  $('entrada').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); gerar(); } });
+  $('entrada').addEventListener('paste', function(){ setTimeout(gerar, 30); });
+
+  function toast(txt){ var el = $('toast'); el.textContent = txt; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('on'); }, 2200); }
+  document.querySelectorAll('[data-copiar]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt = $(b.getAttribute('data-copiar')).textContent;
+      function feito(){ toast('Link copiado!'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(feito, velho); else velho();
+      function velho(){ var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); feito(); } catch (e) { toast('Segure o link e copie'); } ta.remove(); }
+    });
+  });
+  // link aberto já com ?link=... (ex.: mandado pelo suporte) gera direto
+  try { var q0 = new URLSearchParams(location.search).get('link'); if (q0) { $('entrada').value = q0; gerar(); } } catch (e) {}
+})();
+</script>
+</body>
+</html>
