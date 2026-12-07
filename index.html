@@ -1413,14 +1413,28 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
   }
 
   /* ===================== NAVEGAÇÃO E EVENTOS ===================== */
-  function irAba(a){ document.querySelectorAll('section.tela').forEach(s=>s.hidden=s.id!=='t-'+a);
+  /* voltar do celular = aba anterior / fecha a janela aberta (padrão de app), não sai do app */
+  let abaHist=null, voltandoHist=false, fechandoHist=false;
+  function marcarAba(a){ if(voltandoHist){ abaHist=a; return; } try{ if(abaHist===null) history.replaceState({cofreAba:a,d:0},''); else if(a!==abaHist) history.pushState({cofreAba:a,d:((history.state&&history.state.d)||0)+1},''); }catch(e){} abaHist=a; }
+  (function(){ const cam=document.getElementById('camadas'); if(!cam) return; let n=cam.children.length;
+    new MutationObserver(()=>{ const m=cam.children.length;
+      if(m>n){ try{ history.pushState({cofreAba:abaHist,camada:1,d:((history.state&&history.state.d)||0)+1},''); }catch(e){} }
+      else if(m<n && !fechandoHist && history.state && history.state.camada){ try{ history.back(); }catch(e){} }
+      n=m; }).observe(cam,{childList:true});
+    addEventListener('popstate',e=>{
+      if(cam.children.length){ fechandoHist=true; cam.lastElementChild.remove(); setTimeout(()=>{fechandoHist=false;},0); return; }
+      const a=e.state&&e.state.cofreAba; if(a && a!==abaHist){ voltandoHist=true; if(a==='mais'){ telaMais='menu'; renderMais(); } irAba(a); voltandoHist=false; } });
+    if(navigator.standalone){ let x0=null,y0=0; addEventListener('touchstart',e=>{const t=e.touches[0]; x0=t.clientX<=22?t.clientX:null; y0=t.clientY;},{passive:true});
+      addEventListener('touchend',e=>{ if(x0===null) return; const t=e.changedTouches[0]; if(t.clientX-x0>80 && Math.abs(t.clientY-y0)<60 && history.state && history.state.d>0) history.back(); x0=null; },{passive:true}); }
+  })();
+  function irAba(a){ marcarAba(a); document.querySelectorAll('section.tela').forEach(s=>s.hidden=s.id!=='t-'+a);
     document.querySelectorAll('nav.abas [data-aba]').forEach(b=>{ if(b.dataset.aba===a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     if(a==='mais' && telaMais!=='menu'){ /* mantém subtela */ } scrollTo(0,0); try{ sessionStorage.setItem('cofre2-aba',a); }catch(e){} }
   function renderTudo(){ normalizar(); renderTopo(); renderInicio(); renderCofres(); renderEstudio(); renderMais(); preCarregarFundos(); }
 
   document.addEventListener('click', e=>{
     const b=e.target.closest('[data-aba],[data-acao]'); if(!b) return;
-    if(b.dataset.aba){ if(b.dataset.aba==='mais') { telaMais='menu'; renderMais(); } irAba(b.dataset.aba); return; }
+    if(b.dataset.aba){ if(b.closest('nav.abas') && b.getAttribute('aria-current')==='page' && scrollY>40){ scrollTo({top:0,behavior:'smooth'}); return; } if(b.dataset.aba==='mais') { telaMais='menu'; renderMais(); } irAba(b.dataset.aba); return; }
     const a=b.dataset.acao, c=S.cofres.find(x=>x.id===b.dataset.id);
     switch(a){
       case 'guardar': fecharFolhas(); formValor(c,'guardar'); break;
