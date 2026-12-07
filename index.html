@@ -1415,7 +1415,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
   /* ===================== NAVEGAÇÃO E EVENTOS ===================== */
   /* voltar do celular = aba anterior / fecha a janela aberta (padrão de app), não sai do app */
   let abaHist=null, voltandoHist=false, fechandoHist=false;
-  function marcarAba(a){ if(voltandoHist){ abaHist=a; return; } try{ if(abaHist===null) history.replaceState({cofreAba:a,d:0},''); else if(a!==abaHist) history.pushState({cofreAba:a,d:((history.state&&history.state.d)||0)+1},''); }catch(e){} abaHist=a; }
+  function marcarAba(a){ if(voltandoHist){ abaHist=a; return; } try{ if(abaHist===null){ const cur=document.querySelector('nav.abas [aria-current="page"]'); abaHist=(cur&&cur.dataset.aba)||'inicio'; history.replaceState({cofreAba:abaHist,d:0},''); } if(a!==abaHist) history.pushState({cofreAba:a,d:((history.state&&history.state.d)||0)+1},''); }catch(e){} abaHist=a; }
   (function(){ const cam=document.getElementById('camadas'); if(!cam) return; let n=cam.children.length;
     new MutationObserver(()=>{ const m=cam.children.length;
       if(m>n){ try{ history.pushState({cofreAba:abaHist,camada:1,d:((history.state&&history.state.d)||0)+1},''); }catch(e){} }
