@@ -70,7 +70,7 @@ button{font:inherit;color:inherit}
 .linha-dias i b{position:absolute;inset:0;background:var(--metal);transform-origin:left;transform:scaleX(0)}
 .capa h1{font-size:clamp(40px,11vw,60px);text-align:center;margin-bottom:12px}
 .capa p.sub{font-size:16px;color:#e6e8ee;text-align:center;margin-bottom:18px}
-.capa .nota{text-align:center;margin-top:12px}
+.capa .rodacapa{text-align:center;margin-top:12px}
 
 .vidro{background:var(--vidro);border:1px solid var(--linha);border-radius:24px;padding:22px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .kicker{display:inline-block;font:800 12px var(--texto);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
@@ -324,7 +324,7 @@ function capa() {
       <h1 class="grande">A sua virada está trancada <span class="ouro">num cofre.</span></h1>
       <p class="sub">Em 3 minutos você destrava os 5 pilares da sua vida. Lá dentro: <b>o seu mapa, a sua rota de renda e um presente</b> escolhido para você.</p>
       <button class="btn btn-ouro btn-pulsa" id="ir" type="button">${CADEADO}Destrancar o meu cofre</button>
-      <p class="pequeno nota">Grátis · 3 minutos · resultado na hora</p>
+      <p class="pequeno rodacapa">Grátis · 3 minutos · resultado na hora</p>
     </div></section>`;
   const v = midias.evolucao, rot = $('#diaRot'), barras = [...document.querySelectorAll('#linhaDias b')];
   const FASES = [[0, 3.55, 'Dia 1', 'o fundo do poço'], [3.55, 6.85, 'Dia 30', 'a decisão'], [6.85, 10.8, '1 ano depois', 'a virada']];
