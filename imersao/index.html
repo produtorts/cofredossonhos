@@ -62,6 +62,10 @@ button{font:inherit;color:inherit}
 .historia{padding:56px 0 64px;background:var(--bg)}
 .historia h2{font-size:34px;margin-bottom:6px}
 .trilha{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
+.video-hist{position:relative;margin:22px auto 26px;max-width:380px;border-radius:22px;overflow:hidden;border:1px solid rgba(228,190,120,.35);background:#000;aspect-ratio:9/16}
+.video-hist video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 22px 14px 16px;border-radius:999px;border:0;background:var(--metal);font:800 14px var(--texto);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#1b1205;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.play svg{width:26px;height:26px}
 .cena{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#111}
 .cena img{width:100%;height:100%;object-fit:cover}
 .cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
@@ -168,11 +172,9 @@ fbq('init','2227309081333464');fbq('track','PageView');
     <span class="script">Por que eu criei isso</span>
     <h2 class="grande">Eu também já travei</h2>
     <p class="pequeno">Tive tudo, perdi tudo e recomecei do zero no digital, sem aparecer. Não foi um curso que me virou: foi arrumar dinheiro, rotina, corpo e cabeça junto com a renda. Essa imersão é o mapa que eu queria ter tido.</p>
-    <div class="trilha">
-      <div class="cena"><img src="../inspira/img/h/chao.webp" alt="" loading="lazy"><b><small>Antes</small>Perdi tudo o que tinha construído.</b></div>
-      <div class="cena"><img src="../inspira/img/h/estudo.webp" alt="" loading="lazy"><b><small>Recomeço</small>Mudei de cidade e comecei do zero.</b></div>
-      <div class="cena"><img src="../inspira/img/h/vendas.webp" alt="" loading="lazy"><b><small>Virada</small>Criei minhas próprias ferramentas com IA.</b></div>
-      <div class="cena"><img src="../inspira/img/h/hoje.webp" alt="" loading="lazy"><b><small>Hoje</small>Vivo do digital, sem mostrar o rosto.</b></div>
+    <div class="video-hist">
+      <video id="vhist" src="historia.mp4" poster="historia-capa.jpg" preload="none" playsinline controlslist="nodownload"></video>
+      <button class="play" id="vplay" type="button" aria-label="Assistir à minha história (30 segundos)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1b1205"/></svg><span>Assistir · 30 s</span></button>
     </div>
     <button class="btn btn-ouro" type="button" data-comecar>Quero o meu diagnóstico</button>
   </div>
@@ -305,6 +307,9 @@ addEventListener('popstate', () => {
   if (i > 0) { i--; render(); history.pushState({ quiz: 1 }, ''); } else mostrar('abertura');
 });
 $('#comecar').onclick = comecar;
+const vh = $('#vhist'), vp = $('#vplay');
+vp.onclick = () => { vp.style.display = 'none'; vh.play(); try { fbq('trackCustom', 'ImersaoVideo'); } catch {} };
+vh.onplay = () => { vp.style.display = 'none'; vh.controls = true; };
 document.querySelector('[data-comecar]').onclick = comecar;
 
 async function enviar(e) {
