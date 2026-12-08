@@ -389,7 +389,7 @@ function resultado(b) {
     <div class="bloco"><h2>A sua rota de renda</h2><div class="rota ouro">${esc(b.rota)}</div>${b.porque ? `<p>${esc(b.porque)}</p>` : ''}</div>
     ${presente}
     ${(b.desafio || []).length ? `<div class="bloco"><h2>Seu desafio de 7 dias</h2><p class="pequeno" style="margin-bottom:12px">Uma ação por dia. Marque quando fizer.</p>
-      <ul class="desafio">${b.desafio.map((d, k) => `<li><label><input type="checkbox" data-k="${k}" ${feitos.includes(k) ? 'checked' : ''}><span><small>Dia ${k + 1}</small>${esc(d)}</span></label></li>`).join('')}</ul></div>` : ''}
+      <ul class="desafio">${b.desafio.map((d, k) => `<li><label><input type="checkbox" data-k="${k}" ${feitos.includes(k) ? 'checked' : ''}><span><small>Dia ${k + 1}</small>${esc(String(d).charAt(0).toUpperCase() + String(d).slice(1))}</span></label></li>`).join('')}</ul></div>` : ''}
     <div class="acoes"><a class="btn btn-vidro" href="https://wa.me/?text=${zapTxt}" target="_blank" rel="noopener">Mandar a imersão para um amigo</a></div>`;
   document.querySelectorAll('.desafio input').forEach(x => x.onchange = () => {
     const s = new Set(feitos); x.checked ? s.add(+x.dataset.k) : s.delete(+x.dataset.k);
