@@ -173,6 +173,32 @@ button{font:inherit;color:inherit}
 .desafio input:checked+span{color:var(--nevoa);text-decoration:line-through}
 .desafio small{display:block;font:800 11px var(--texto);letter-spacing:.14em;color:var(--ouro);text-transform:uppercase}
 #fogos{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* revelação: o presente sai de dentro do cofre */
+#revela{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+#revela canvas{position:absolute;inset:0;width:100%;height:100%}
+#revela .nucleo{position:absolute;left:50%;top:46%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff3cf 8%,rgba(255,214,140,.75) 20%,rgba(228,170,80,.25) 42%,transparent 66%);transform:scale(0);opacity:0;animation:nucleo 2.1s cubic-bezier(.2,.7,.2,1) forwards}
+#revela .raios{position:absolute;left:50%;top:46%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(rgba(255,236,190,.55) 0 2.5deg,transparent 2.5deg 11deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 52%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 52%);opacity:0;animation:raios 2.6s ease-out forwards}
+@keyframes nucleo{0%{transform:scale(0);opacity:0}18%{transform:scale(.18);opacity:1}55%{transform:scale(1.25);opacity:1}100%{transform:scale(2.2);opacity:0}}
+@keyframes raios{0%{opacity:0;transform:rotate(0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:rotate(40deg) scale(1.15)}}
+#palco img.mergulho{animation:mergulho 2.2s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes mergulho{from{transform:scale(1);filter:none}55%{transform:scale(1.2);filter:brightness(1.35)}to{transform:scale(1.08);filter:blur(6px) brightness(.55)}}
+#res.revelando .presente{animation:surge 1.5s cubic-bezier(.16,.84,.24,1) .55s both;transform-origin:50% 40%}
+@keyframes surge{0%{opacity:0;transform:perspective(900px) translate3d(0,8vh,-1600px) rotateX(38deg) rotateY(-28deg) rotateZ(-8deg);filter:brightness(4) blur(8px)}35%{opacity:1}72%{transform:perspective(900px) translate3d(0,0,140px) rotateX(-7deg) rotateY(7deg) rotateZ(1deg);filter:brightness(1.5) blur(0)}88%{transform:perspective(900px) translate3d(0,0,-20px) rotateX(2deg) rotateY(-2deg)}100%{opacity:1;transform:none;filter:none}}
+#res.revelando .presente::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,248,225,.75) 50%,transparent 65%);transform:translateX(-120%);animation:brilho 1s ease-in-out 1.95s both;pointer-events:none}
+@keyframes brilho{to{transform:translateX(120%)}}
+#res.revelando .cab-res{animation:aparece .7s ease 1.7s both}
+#res.revelando .presente~*{animation:aparece .8s ease 2.3s both}
+@keyframes aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.porque{margin:2px 0 16px;padding:14px 14px 12px;border-radius:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,214,140,.35)}
+.porque-t{display:flex;align-items:center;gap:8px;font:800 11.5px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-cl);margin-bottom:8px}
+.porque-t svg{width:16px;height:16px;flex:none}
+.porque p{font-size:15px;color:#f6efdd;margin-bottom:8px}
+.motivos{list-style:none;padding:0;display:grid;gap:7px}
+.motivos li{position:relative;padding-left:20px;font-size:14px;color:#e9e2cf}
+.motivos li::before{content:"";position:absolute;left:3px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 10px var(--ouro)}
+.depois{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,214,140,.25)}
+.depois .btn{margin-top:4px}
+.dentro{font:800 11.5px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:#cfd5e2;margin-bottom:8px}
 .rodape{text-align:center;font-size:12px;color:#8a92a3;padding:26px 0 6px}
 </style>
 <script>
@@ -185,6 +211,7 @@ fbq('init','2227309081333464');fbq('track','PageView');
 <div id="veu" aria-hidden="true"></div>
 <div id="calor" aria-hidden="true"></div>
 <canvas id="fogos" aria-hidden="true"></canvas>
+<div id="revela" aria-hidden="true"></div>
 <div id="raiz"></div>
 
 <script>
@@ -468,35 +495,45 @@ let relogio = null;
 const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 const centavos = s => Number(String(s || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 
+function porqueHTML(b) {
+  const m = (b.motivos || []).map(x => `<li>${esc(x)}</li>`).join('');
+  if (!b.porquePresente && !m) return '';
+  return `<div class="porque"><span class="porque-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Por que a IA escolheu isso para você</span>${b.porquePresente ? `<p>${esc(b.porquePresente)}</p>` : ''}${m ? `<ul class="motivos">${m}</ul>` : ''}</div>`;
+}
+
 function presenteHTML(b) {
   const nome = String(b.nome || '').split(' ')[0];
   const inclui = (b.inclui || []).map(x => `<li>${esc(x)}</li>`).join('');
   if (b.cupom) return `<div class="presente"><div class="selo-off">${b.pct || 70}%<small>OFF</small></div>
       <span class="sorte">Hoje é o seu dia de sorte${nome ? ', ' + esc(nome) : ''}!</span>
-      <h3>${esc(b.premioTxt)}</h3><ul class="inclui">${inclui}</ul>
+      <h3>${esc(b.premioTxt)}</h3>
       <div class="precos"><s>De ${esc(b.precoCheio)}</s><b>${esc(b.precoCupom)}</b></div>
       <span class="economia">Você economiza ${(centavos(b.precoCheio) - centavos(b.precoCupom)).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
       <p class="pequeno" style="text-align:center;margin-bottom:6px;color:#e6dcc4">O seu presente vence em</p>
       <div class="relogio" id="relogio"><div><b>--</b><small>horas</small></div><div><b>--</b><small>min</small></div><div><b>--</b><small>seg</small></div></div>
       <a class="btn btn-ouro btn-pulsa" href="${esc(b.link)}">Quero o meu presente agora</a>
       <div class="garantias"><span>✓ Pagamento único</span><span>✓ Acesso na hora</span><span>✓ Garantia de 7 dias</span></div>
+      <div class="depois">${porqueHTML(b)}<p class="dentro">O que vem junto</p><ul class="inclui">${inclui}</ul>
+      <a class="btn btn-ouro" href="${esc(b.link)}">Garantir com ${b.pct || 70}% de desconto</a></div>
       <p class="pequeno" style="text-align:center;margin-top:10px">Cupom pessoal ${esc(b.cupom)}, de uso único.</p></div>`;
   return `<div class="presente"><div class="selo-off">GRÁTIS<small>30 DIAS</small></div>
       <span class="sorte">Hoje é o seu dia de sorte${nome ? ', ' + esc(nome) : ''}!</span>
-      <h3>30 dias do ${esc(b.premioTxt)}</h3><ul class="inclui">${inclui}</ul>
+      <h3>30 dias do ${esc(b.premioTxt)}</h3>
       ${b.valorMes ? `<div class="precos"><s>De ${esc(b.valorMes)}/mês</s><b>R$ 0</b></div>` : ''}
       <span class="economia">Já liberado no e-mail ${esc(b.email)}</span>
       <div class="acoes"><a class="btn btn-ouro btn-pulsa" href="${esc(b.link)}" target="_blank" rel="noopener">Entrar no ${esc(b.premioTxt)} agora</a></div>
-      <div class="garantias"><span>✓ Sem cartão</span><span>✓ Entre com o mesmo e-mail</span></div></div>`;
+      <div class="garantias"><span>✓ Sem cartão</span><span>✓ Entre com o mesmo e-mail</span></div>
+      <div class="depois">${porqueHTML(b)}<p class="dentro">O que vem junto</p><ul class="inclui">${inclui}</ul></div></div>`;
 }
 
 function resultado(b, festa) {
-  palcoMostra('tesouro', { borrado: true }); calor(1);
+  const fundo = palcoMostra('tesouro', { borrado: !festa }); calor(1);
+  if (festa) { fundo.classList.remove('mergulho'); void fundo.offsetWidth; fundo.classList.add('mergulho'); }
   const n = b.pilares || {};
   const fraco = ORD.reduce((a, c) => (n[c] < n[a] ? c : a), 'dinheiro');
   const nome = String(b.nome || '').split(' ')[0];
   const feitos = (() => { try { return JSON.parse(localStorage.getItem('imersao_desafio') || '[]'); } catch { return []; } })();
-  raiz.innerHTML = `<section class="tela"><div class="miolo" id="res">
+  raiz.innerHTML = `<section class="tela"><div class="miolo${festa ? ' revelando' : ''}" id="res">
     <div class="cab-res"><span class="script">${festa ? 'O seu cofre abriu' : 'O seu cofre'}${nome ? ', ' + esc(nome) : ''}</span>
       <h1 class="grande">Olha o que <span class="ouro">tinha lá dentro</span></h1></div>
     ${presenteHTML(b)}
@@ -514,7 +551,7 @@ function resultado(b, festa) {
     feitos.length = 0; feitos.push(...s);
     try { localStorage.setItem('imersao_desafio', JSON.stringify(feitos)); } catch {}
   });
-  if (festa) { fogos(); destrava(); try { fbq('trackCustom', 'ImersaoPresente', { premio: b.premio }); } catch {} }
+  if (festa) { revela(); setTimeout(() => { fogos(); destrava(); }, 1900); setTimeout(() => { fundo.classList.remove('mergulho'); fundo.classList.add('borrado'); const r = $('#res'); if (r) r.classList.remove('revelando'); }, 3400); try { fbq('trackCustom', 'ImersaoPresente', { premio: b.premio }); } catch {} }
   clearInterval(relogio);
   if (b.cupom && b.cupomExpira) {
     const fim = new Date(b.cupomExpira).getTime();
@@ -525,6 +562,44 @@ function resultado(b, festa) {
     };
     tick(); relogio = setInterval(tick, 1000);
   }
+}
+
+// O presente saindo de dentro do cofre: clarão, raios e pó de ouro voando na direção de quem está vendo.
+function revela() {
+  const box = $('#revela'); box.innerHTML = '<div class="raios"></div><div class="nucleo"></div><canvas></canvas>';
+  subida(); vibra([20, 40, 20, 40, 120]);
+  const cv = box.querySelector('canvas'), cx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr, X0 = W / 2, Y0 = H * .46, F = Math.min(W, H) * .9;
+  const cores = ['#fff6d8', '#ffe6aa', '#e4be78', '#ffd27a', '#ffffff'];
+  const ps = [], t0 = performance.now();
+  const nasce = n => { for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, d = Math.random() * .5; ps.push({ x: Math.cos(a) * d, y: Math.sin(a) * d - .05, z: 1.6 + Math.random() * .6, v: .012 + Math.random() * .03, c: cores[k % cores.length] }); } };
+  (function quadro(t) {
+    const e = t - t0;
+    if (e < 1500) nasce(e < 700 ? 9 : 4);
+    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    for (let k = ps.length - 1; k >= 0; k--) {
+      const p = ps[k]; p.z -= p.v; p.v *= 1.025;
+      if (p.z <= .05) { ps.splice(k, 1); continue; }
+      const sx = X0 + p.x / p.z * F, sy = Y0 + p.y / p.z * F, r = Math.min(2.4, Math.max(.6, 1.4 / p.z)) * dpr;
+      if (sx < -50 || sx > W + 50 || sy < -50 || sy > H + 50) { ps.splice(k, 1); continue; }
+      const px = X0 + p.x / (p.z + p.v * 3) * F, py = Y0 + p.y / (p.z + p.v * 3) * F;
+      cx.globalAlpha = Math.min(1, 1.9 - p.z, p.z * 3); cx.strokeStyle = p.c; cx.lineWidth = r; cx.lineCap = 'round';
+      cx.beginPath(); cx.moveTo(px, py); cx.lineTo(sx, sy); cx.stroke();
+    }
+    if (e < 3600) requestAnimationFrame(quadro); else box.innerHTML = '';
+  })(t0);
+}
+function subida() {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime;
+  const o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(880, t + 1.6);
+  f.type = 'bandpass'; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(3200, t + 1.6); f.Q.value = 2;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 1.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.85);
+  o.connect(f).connect(g).connect(a.destination); o.start(t); o.stop(t + 1.9);
+  [523, 659, 784, 1047].forEach((fr, k) => { const b = a.createOscillator(), h = a.createGain(), tt = t + 1.75 + k * 0.05; b.type = 'triangle'; b.frequency.value = fr;
+    h.gain.setValueAtTime(0.0001, tt); h.gain.exponentialRampToValueAtTime(0.05, tt + 0.02); h.gain.exponentialRampToValueAtTime(0.0001, tt + 1.4);
+    b.connect(h).connect(a.destination); b.start(tt); b.stop(tt + 1.5); });
 }
 
 function fogos() {
@@ -556,7 +631,18 @@ function fogos() {
 
 try {
   const salvo = JSON.parse(localStorage.getItem('imersao_res3') || 'null');
-  if (salvo && salvo.premio) resultado(salvo, false); else capa();
+  if (salvo && salvo.premio) {
+    resultado(salvo, false);
+    // preço sempre igual ao do checkout (o desconto pode mudar depois que a pessoa fez a imersão)
+    const m = String(salvo.link || '').match(/plan=(\w+)&cupom=(\w+)/);
+    if (salvo.cupom && m) fetch(`${API}?plan=${m[1]}&cupom=${m[2]}`).then(r => r.json()).then(j => {
+      if (!j || !j.ok) return;
+      const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      Object.assign(salvo, { pct: j.pct, precoCheio: brl(j.cheio), precoCupom: brl(j.cents) });
+      try { localStorage.setItem('imersao_res3', JSON.stringify(salvo)); } catch {}
+      if ($('#res')) resultado(salvo, false);
+    }).catch(() => {});
+  } else capa();
 } catch { capa(); }
 })();
 </script>
