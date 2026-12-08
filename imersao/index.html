@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imersão da Virada · Cofre dos Sonhos</title>
+<meta name="description" content="Em 3 minutos, a IA cruza os 5 pilares da sua vida (dinheiro, rotina, corpo, mente e renda), mostra o que está travando a sua virada, a sua rota de renda e libera um presente escolhido para você.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Imersão da Virada · descubra o que está travando a sua vida">
+<meta property="og:description" content="15 perguntas, 3 minutos. Diagnóstico com IA dos 5 pilares + um presente escolhido para você.">
+<meta property="og:image" content="https://www.cofredossonhos.com/inspira/img/p-oculos.jpg">
+<link rel="icon" type="image/png" href="../icone-192-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#05070d;--bg2:#0b101c;--card:rgba(255,255,255,.05);--linha:rgba(255,255,255,.12);
+  --branco:#f6f6f8;--nevoa:#aeb6c8;--ouro:#e4be78;--ouro-cl:#ffe6aa;
+  --metal:linear-gradient(180deg,#fff2cc 0%,#ecc67c 36%,#b07f3a 54%,#e0b86e 72%,#ffe7ad 100%);
+  --cond:'Anton',Impact,'Arial Narrow',sans-serif;--script:'Great Vibes',cursive;--texto:'Montserrat',system-ui,sans-serif;
+  --din:#e4be78;--rot:#8fb8ff;--cor:#7fe0b0;--men:#c9a2ff;--ren:#ff9f7a;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--branco);font:500 16px/1.55 var(--texto);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.tela{display:none;min-height:100svh;position:relative}
+.tela.on{display:block;animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.miolo{width:min(560px,100% - 36px);margin:0 auto;position:relative;z-index:2}
+.grande{font-family:var(--cond);font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:.005em}
+.ouro{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{font-family:var(--script);color:var(--ouro);font-size:1.5em;line-height:1;text-transform:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:16px 24px;border-radius:999px;font:800 15px var(--texto);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:0;text-align:center;transition:transform .15s,box-shadow .2s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-ouro{background:var(--metal);color:#1b1205;box-shadow:0 10px 40px rgba(228,190,120,.33),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-vidro{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff}
+.pequeno{font-size:13px;color:var(--nevoa)}
+
+/* ABERTURA */
+#abertura{display:none;flex-direction:column;justify-content:flex-end;padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+#abertura.on{display:flex}
+.fundo{position:absolute;inset:0;overflow:hidden}
+.fundo img{width:100%;height:68%;object-fit:cover;object-position:50% 22%;animation:respira 16s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1.04)}to{transform:scale(1.13)}}
+.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.3) 0%,rgba(5,7,13,.05) 22%,rgba(5,7,13,.7) 45%,var(--bg) 66%)}
+.selo{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(228,190,120,.45);font:700 12px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-cl);backdrop-filter:blur(8px)}
+.selo i{width:7px;height:7px;border-radius:50%;background:#7fe0b0;box-shadow:0 0 10px #7fe0b0;animation:pisca 1.6s infinite}
+@keyframes pisca{50%{opacity:.35}}
+#abertura h1{font-size:clamp(46px,13vw,76px);margin:16px 0 12px}
+#abertura p.sub{font-size:17px;color:#dfe3ec;max-width:30em}
+.pilares-mini{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.pilares-mini span{padding:6px 12px;border-radius:999px;font:700 12px var(--texto);border:1px solid var(--linha);background:rgba(255,255,255,.04)}
+.presente-linha{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(228,190,120,.08);border:1px solid rgba(228,190,120,.28);font-size:14px;color:#f2e3c2}
+.presente-linha svg{flex:none;width:26px;height:26px}
+
+/* HISTÓRIA */
+.historia{padding:56px 0 64px;background:var(--bg)}
+.historia h2{font-size:34px;margin-bottom:6px}
+.trilha{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
+.cena{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#111}
+.cena img{width:100%;height:100%;object-fit:cover}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
+.cena b{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font:700 14px/1.3 var(--texto)}
+.cena small{display:block;font:800 11px var(--texto);letter-spacing:.16em;color:var(--ouro);text-transform:uppercase;margin-bottom:2px}
+
+/* QUIZ */
+#quiz{padding:calc(18px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 50% 0%,#121a2e 0%,var(--bg) 60%)}
+.topo-quiz{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.voltar{background:none;border:0;padding:10px 4px;font:700 14px var(--texto);color:var(--nevoa);cursor:pointer;min-width:44px;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font:800 12px var(--texto);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid var(--linha)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--cor-pilar,#fff);box-shadow:0 0 10px var(--cor-pilar,#fff)}
+.contador{font:700 13px var(--texto);color:var(--nevoa);min-width:44px;text-align:right}
+.barra{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:28px}
+.barra i{display:block;height:100%;width:0;border-radius:9px;background:var(--metal);transition:width .4s ease}
+.pergunta{font:800 clamp(24px,6.4vw,30px)/1.22 var(--texto);margin-bottom:22px;letter-spacing:-.01em}
+.opcoes{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--linha);text-align:left;font:600 16px/1.35 var(--texto);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.op:active{transform:scale(.99)}
+.op .bolha{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.3);transition:.15s}
+.op[aria-pressed="true"]{border-color:var(--ouro);background:rgba(228,190,120,.12)}
+.op[aria-pressed="true"] .bolha{border-color:var(--ouro);background:radial-gradient(circle,var(--ouro) 45%,transparent 50%)}
+.campo{display:block;margin-bottom:14px}
+.campo span{display:block;font:700 13px var(--texto);color:var(--nevoa);margin-bottom:6px}
+.campo input,.campo textarea{width:100%;min-height:56px;padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--linha);color:#fff;font:600 16px var(--texto);outline:none}
+.campo textarea{min-height:110px;resize:none;line-height:1.45}
+.campo input:focus,.campo textarea:focus{border-color:var(--ouro)}
+.dica{font-size:14px;color:var(--nevoa);margin:-10px 0 20px}
+.erro{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.35);font-size:14px;color:#ffd2d2}
+.acoes{margin-top:22px;display:grid;gap:10px}
+
+/* PROCESSANDO */
+#pensando{display:none;align-items:center;justify-content:center;text-align:center;padding:30px 0;background:radial-gradient(80% 50% at 50% 40%,#16203a,var(--bg))}
+#pensando.on{display:flex}
+.orbe{width:120px;height:120px;margin:0 auto 26px;border-radius:50%;background:conic-gradient(var(--din),var(--rot),var(--cor),var(--men),var(--ren),var(--din));animation:gira 2.4s linear infinite;mask:radial-gradient(circle,transparent 52%,#000 54%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.passos{list-style:none;padding:0;display:grid;gap:10px;text-align:left;max-width:320px;margin:22px auto 0}
+.passos li{display:flex;gap:10px;align-items:center;font:600 15px var(--texto);color:var(--nevoa);opacity:.35;transition:.4s}
+.passos li.ok{opacity:1;color:#fff}
+.passos li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid currentColor}
+.passos li.ok::before{background:var(--ouro);border-color:var(--ouro)}
+
+/* RESULTADO */
+#resultado{padding:calc(26px + env(safe-area-inset-top)) 0 60px;background:radial-gradient(120% 40% at 50% 0%,#141d33 0%,var(--bg) 55%)}
+.cab-res{text-align:center;margin-bottom:8px}
+.cab-res h1{font-size:clamp(40px,11vw,60px);margin:8px 0 4px}
+.radar-box{position:relative;margin:6px auto 8px;width:min(340px,100%)}
+.radar-box svg{width:100%;height:auto;overflow:visible}
+.radar-forma{transform-origin:170px 170px;animation:cresce 1.1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes cresce{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.notas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 24px}
+.nota{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card);border:1px solid var(--linha)}
+.nota b{display:block;font:400 26px var(--cond);color:var(--c)}
+.nota span{font:700 10.5px var(--texto);letter-spacing:.04em;color:var(--nevoa)}
+.nota.fraco{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.bloco{padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--linha);margin-bottom:14px}
+.bloco h2{font:800 13px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
+.bloco p+p{margin-top:10px}
+.rota{font:400 34px/1 var(--cond);text-transform:uppercase;margin:2px 0 8px}
+.presente{position:relative;padding:22px;border-radius:24px;background:linear-gradient(160deg,rgba(228,190,120,.22),rgba(228,190,120,.05) 60%);border:1px solid rgba(228,190,120,.55);margin:22px 0 14px;overflow:hidden}
+.presente::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,170,.35),transparent 70%)}
+.presente .rot{font:800 12px var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-cl)}
+.presente h3{font:400 clamp(30px,8.5vw,40px)/1 var(--cond);text-transform:uppercase;margin:8px 0 6px}
+.preco{display:flex;align-items:baseline;gap:12px;margin:10px 0 4px}
+.preco s{color:var(--nevoa);font-weight:700}
+.preco b{font:400 40px var(--cond);color:var(--ouro-cl)}
+.relogio{display:inline-flex;gap:6px;align-items:center;margin:8px 0 16px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.35);font:800 14px var(--texto);font-variant-numeric:tabular-nums}
+.desafio{list-style:none;padding:0;display:grid;gap:8px}
+.desafio label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--linha);cursor:pointer;min-height:48px}
+.desafio input{appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:2px solid rgba(255,255,255,.35);cursor:pointer}
+.desafio input:checked{background:var(--ouro);border-color:var(--ouro)}
+.desafio input:checked+span{color:var(--nevoa);text-decoration:line-through}
+.desafio small{display:block;font:800 11px var(--texto);letter-spacing:.14em;color:var(--ouro);text-transform:uppercase}
+.rodape{text-align:center;font-size:12px;color:#6f7789;padding:30px 0 10px}
+@media (min-width:760px){.trilha{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2227309081333464');fbq('track','PageView');
+</script>
+</head>
+<body>
+
+<!-- ABERTURA -->
+<section class="tela on" id="abertura">
+  <div class="fundo"><img src="../inspira/img/p-oculos.jpg" alt="" fetchpriority="high"></div>
+  <div class="miolo">
+    <span class="selo"><i></i>Imersão gratuita · 3 minutos</span>
+    <h1 class="grande">Descubra o que está <span class="ouro">travando a sua virada</span></h1>
+    <p class="sub">15 perguntas sobre os 5 pilares da sua vida. A IA cruza tudo, mostra o seu ponto fraco, a rota de renda que combina com você e libera um presente escolhido para o seu momento.</p>
+    <div class="pilares-mini" aria-label="Os 5 pilares">
+      <span style="color:var(--din)">Dinheiro</span><span style="color:var(--rot)">Rotina</span><span style="color:var(--cor)">Corpo</span><span style="color:var(--men)">Mente</span><span style="color:var(--ren)">Renda extra</span>
+    </div>
+    <button class="btn btn-ouro" id="comecar" type="button">Começar a imersão</button>
+    <div class="presente-linha">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e4be78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
+      <span>No final: <b>30 dias grátis</b> de uma ferramenta ou <b>50% de desconto</b> num curso, conforme o seu resultado.</span>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia">
+  <div class="miolo">
+    <span class="script">Por que eu criei isso</span>
+    <h2 class="grande">Eu também já travei</h2>
+    <p class="pequeno">Tive tudo, perdi tudo e recomecei do zero no digital, sem aparecer. Não foi um curso que me virou: foi arrumar dinheiro, rotina, corpo e cabeça junto com a renda. Essa imersão é o mapa que eu queria ter tido.</p>
+    <div class="trilha">
+      <div class="cena"><img src="../inspira/img/h/chao.webp" alt="" loading="lazy"><b><small>Antes</small>Perdi tudo o que tinha construído.</b></div>
+      <div class="cena"><img src="../inspira/img/h/estudo.webp" alt="" loading="lazy"><b><small>Recomeço</small>Mudei de cidade e comecei do zero.</b></div>
+      <div class="cena"><img src="../inspira/img/h/vendas.webp" alt="" loading="lazy"><b><small>Virada</small>Criei minhas próprias ferramentas com IA.</b></div>
+      <div class="cena"><img src="../inspira/img/h/hoje.webp" alt="" loading="lazy"><b><small>Hoje</small>Vivo do digital, sem mostrar o rosto.</b></div>
+    </div>
+    <button class="btn btn-ouro" type="button" data-comecar>Quero o meu diagnóstico</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="tela" id="quiz" aria-live="polite">
+  <div class="miolo">
+    <div class="topo-quiz">
+      <button class="voltar" id="voltar" type="button" aria-label="Voltar">← Voltar</button>
+      <span class="chip" id="chip"><i></i><span id="chip-txt">Dinheiro</span></span>
+      <span class="contador" id="contador">1/15</span>
+    </div>
+    <div class="barra"><i id="barra"></i></div>
+    <div id="caixa"></div>
+  </div>
+</section>
+
+<!-- PROCESSANDO -->
+<section class="tela" id="pensando">
+  <div class="miolo">
+    <div class="orbe" aria-hidden="true"></div>
+    <h2 class="grande" style="font-size:34px">A IA está montando o seu mapa</h2>
+    <ul class="passos">
+      <li>Calculando os 5 pilares</li>
+      <li>Achando o seu ponto fraco</li>
+      <li>Escolhendo a sua rota de renda</li>
+      <li>Separando o seu presente</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section class="tela" id="resultado">
+  <div class="miolo" id="res"></div>
+  <p class="rodape">Cofre dos Sonhos · por Inspira Diário</p>
+</section>
+
+<script>
+(() => {
+const API = 'https://thebestia.com.br/api/imersao';
+const COR = { dinheiro: 'var(--din)', rotina: 'var(--rot)', corpo: 'var(--cor)', mente: 'var(--men)', renda: 'var(--ren)' };
+const HEX = { dinheiro: '#e4be78', rotina: '#8fb8ff', corpo: '#7fe0b0', mente: '#c9a2ff', renda: '#ff9f7a' };
+const NOME = { dinheiro: 'Dinheiro', rotina: 'Rotina', corpo: 'Corpo', mente: 'Mente', renda: 'Renda', rota: 'Sua rota' };
+const Q = [
+  { id: 'd1', p: 'dinheiro', t: 'Quando o mês acaba, o seu dinheiro…', o: [['sobra', 'Sobra e eu guardo'], ['empata', 'Empata, zero a zero'], ['falta', 'Às vezes falta'], ['divida', 'Sempre falta e tenho dívidas']] },
+  { id: 'd2', p: 'dinheiro', t: 'Você sabe para onde foi cada real do mês passado?', o: [['sei', 'Sei, eu anoto tudo'], ['mais_menos', 'Mais ou menos'], ['nao_sei', 'Não faço ideia'], ['nem_olho', 'Prefiro nem olhar']] },
+  { id: 'r1', p: 'rotina', t: 'Como é o seu dia hoje?', o: [['cumpro', 'Tenho rotina e cumpro'], ['largo', 'Começo bem e largo no meio'], ['cada_dia', 'Cada dia é de um jeito'], ['automatico', 'Acordo cansado e vivo no automático']] },
+  { id: 'r2', p: 'rotina', t: 'Quanto tempo o celular te rouba por dia, sem você querer?', o: [['ate1', 'Menos de 1 hora'], ['de1a2', '1 a 2 horas'], ['de2a4', '2 a 4 horas'], ['mais4', 'Mais de 4 horas']] },
+  { id: 'c1', p: 'corpo', t: 'Quantos dias por semana você treina ou caminha?', o: [['d4', '4 ou mais'], ['d2', '2 ou 3'], ['d1', '1'], ['d0', 'Nenhum']] },
+  { id: 'c2', p: 'corpo', t: 'O seu sono e a sua alimentação estão…', o: [['bem', 'Em dia'], ['ok', 'Mais ou menos'], ['mal_sono', 'Durmo mal'], ['mal_tudo', 'Durmo mal e como mal']] },
+  { id: 'm1', p: 'mente', t: 'No último mês, quantos livros ou conteúdos que te fazem crescer você terminou?', o: [['varios', 'Vários'], ['um', 'Um'], ['comecei', 'Comecei e parei'], ['nada', 'Nenhum']] },
+  { id: 'm2', p: 'mente', t: 'Quando algo dá errado, você…', o: [['levanto', 'Levanto rápido'], ['demoro', 'Demoro uns dias'], ['travo', 'Travo por semanas'], ['desisto', 'Desisto']] },
+  { id: 'e1', p: 'renda', t: 'Hoje você tem alguma renda além da principal?', o: [['cresce', 'Tenho e está crescendo'], ['pouca', 'Tenho, mas é pouca'], ['tentei', 'Tentei e não deu certo'], ['nunca', 'Nunca tentei']] },
+  { id: 'e2', p: 'renda', t: 'Você já vendeu alguma coisa pela internet?', o: [['sei_vender', 'Vendo todo mês'], ['ja_vendi', 'Já vendi um pouco'], ['tentei', 'Tentei e não vendi'], ['nunca', 'Nunca']] },
+  { id: 'p1', p: 'rota', t: 'Aparecer nas redes, para você, é…', o: [['sim', 'Tranquilo, eu apareço'], ['parcial', 'Só a voz ou as mãos'], ['nao', 'Nem pensar: quero sem aparecer']] },
+  { id: 'p2', p: 'rota', t: 'O que você mais curte?', o: [['produtos', 'Produtos, achadinhos e moda'], ['paginas', 'Frases, motivação e páginas'], ['ia', 'Vídeos e criar com IA'], ['dinheiro', 'Organizar dinheiro e metas'], ['nao_sei', 'Ainda não sei']] },
+  { id: 'p3', p: 'rota', t: 'Quanto tempo livre você tem por dia?', o: [['m30', '30 minutos'], ['h1', '1 hora'], ['h2', '2 horas ou mais']] },
+  { id: 'p4', p: 'rota', t: 'Quanto a mais por mês mudaria a sua vida agora?', o: [['ate500', 'Até R$ 500'], ['ate2k', 'De R$ 500 a 2 mil'], ['ate5k', 'De R$ 2 a 5 mil'], ['mais5k', 'Mais de R$ 5 mil']] },
+  { id: 'sonho', p: 'rota', tipo: 'texto', t: 'Qual sonho você quer realizar nos próximos 12 meses?', d: 'Opcional, mas a IA usa isso para montar o seu plano.' },
+  { id: 'cadastro', p: 'rota', tipo: 'cadastro', t: 'Para onde eu mando o seu diagnóstico e o presente?', d: 'O presente fica liberado neste e-mail.' }
+];
+const TOTAL = Q.length - 1; // o cadastro não conta como pergunta
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let resp = {}, i = 0, dados = { nome: '', whatsapp: '', email: '' };
+try { resp = JSON.parse(localStorage.getItem('imersao_resp') || '{}'); } catch {}
+const guardar = () => { try { localStorage.setItem('imersao_resp', JSON.stringify(resp)); } catch {} };
+
+function mostrar(id) {
+  document.querySelectorAll('.tela').forEach(t => t.classList.toggle('on', t.id === id));
+  $('#historia').style.display = id === 'abertura' ? '' : 'none';
+  scrollTo(0, 0);
+}
+
+function mWhats(v) {
+  let d = v.replace(/\D/g, ''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0, 11);
+  if (d.length <= 2) return d.length ? '(' + d : '';
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+function render() {
+  const q = Q[i];
+  $('#chip').style.setProperty('--cor-pilar', HEX[q.p] || '#e4be78');
+  $('#chip-txt').textContent = q.tipo === 'cadastro' ? 'Último passo' : NOME[q.p];
+  $('#contador').textContent = q.tipo === 'cadastro' ? '' : `${i + 1}/${TOTAL}`;
+  $('#barra').style.width = ((i) / TOTAL * 100) + '%';
+  const c = $('#caixa');
+  if (q.tipo === 'texto') {
+    c.innerHTML = `<h2 class="pergunta">${esc(q.t)}</h2><p class="dica">${esc(q.d)}</p>
+      <label class="campo"><span>Meu sonho</span><textarea id="sonho" maxlength="280" placeholder="Ex.: sair das dívidas e fazer a primeira viagem com a minha família">${esc(resp.sonho || '')}</textarea></label>
+      <div class="acoes"><button class="btn btn-ouro" id="seguir" type="button">Continuar</button></div>`;
+    $('#seguir').onclick = () => { resp.sonho = $('#sonho').value.trim(); guardar(); i++; render(); };
+  } else if (q.tipo === 'cadastro') {
+    c.innerHTML = `<h2 class="pergunta">${esc(q.t)}</h2><p class="dica">${esc(q.d)}</p>
+      <form id="form" novalidate>
+        <label class="campo"><span>Nome</span><input id="f-nome" autocomplete="name" maxlength="80" placeholder="Seu nome" value="${esc(dados.nome)}"></label>
+        <label class="campo"><span>WhatsApp com DDD</span><input id="f-zap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 91234-5678" value="${esc(dados.whatsapp)}"></label>
+        <label class="campo"><span>E-mail</span><input id="f-mail" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" value="${esc(dados.email)}"></label>
+        <div class="acoes"><button class="btn btn-ouro" type="submit">Ver o meu resultado</button></div>
+        <p class="pequeno" style="margin-top:12px">Ao continuar, você aceita receber no WhatsApp e no e-mail o seu plano e conteúdos do Cofre dos Sonhos. Pode pedir para sair quando quiser.</p>
+        <div id="erro"></div>
+      </form>`;
+    const z = $('#f-zap'); z.oninput = () => { z.value = mWhats(z.value); };
+    $('#form').onsubmit = enviar;
+  } else {
+    c.innerHTML = `<h2 class="pergunta">${esc(q.t)}</h2><div class="opcoes">${q.o.map(([v, t]) => `<button class="op" type="button" data-v="${v}" aria-pressed="${resp[q.id] === v}"><span class="bolha"></span>${esc(t)}</button>`).join('')}</div>`;
+    c.querySelectorAll('.op').forEach(b => b.onclick = () => {
+      resp[q.id] = b.dataset.v; guardar();
+      c.querySelectorAll('.op').forEach(x => x.setAttribute('aria-pressed', x === b));
+      setTimeout(() => { i++; render(); }, 230);
+    });
+  }
+  $('#voltar').style.visibility = 'visible';
+}
+
+$('#voltar').onclick = () => history.back();
+const comecar = () => {
+  try { fbq('trackCustom', 'ImersaoInicio'); } catch {}
+  const falta = Q.findIndex(q => !q.tipo && !resp[q.id]); // retoma de onde parou
+  i = falta >= 0 ? falta : Q.findIndex(q => q.tipo === 'texto');
+  mostrar('quiz'); render();
+  history.pushState({ quiz: 1 }, '');
+};
+// voltar do celular: volta uma pergunta (e só sai da imersão na primeira)
+addEventListener('popstate', () => {
+  if (!$('#quiz').classList.contains('on')) return;
+  if (i > 0) { i--; render(); history.pushState({ quiz: 1 }, ''); } else mostrar('abertura');
+});
+$('#comecar').onclick = comecar;
+document.querySelector('[data-comecar]').onclick = comecar;
+
+async function enviar(e) {
+  e.preventDefault();
+  const nome = $('#f-nome').value.trim().replace(/\s+/g, ' ');
+  const zap = $('#f-zap').value.replace(/\D/g, '');
+  const email = $('#f-mail').value.trim();
+  dados = { nome, whatsapp: $('#f-zap').value, email };
+  const erro = m => { $('#erro').innerHTML = `<div class="erro" role="alert">${esc(m)}</div>`; };
+  if (nome.length < 2) return erro('Digite o seu nome.');
+  if (zap.length !== 11 || zap[2] !== '9') return erro('Confira o seu WhatsApp com DDD, por exemplo (11) 91234-5678.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro('Confira o seu e-mail. É nele que o presente fica liberado.');
+  mostrar('pensando');
+  const passos = [...document.querySelectorAll('.passos li')];
+  passos.forEach(p => p.classList.remove('ok'));
+  let k = 0; const t = setInterval(() => { if (k < passos.length) passos[k++].classList.add('ok'); }, 1300);
+  const inicio = Date.now();
+  try {
+    const origem = new URLSearchParams(location.search).get('utm_source') || new URLSearchParams(location.search).get('o') || '';
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome, whatsapp: zap, email, respostas: resp, origem }) });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(b.error || 'Não consegui gerar o seu resultado. Tente de novo.');
+    const falta = 5400 - (Date.now() - inicio); if (falta > 0) await new Promise(r => setTimeout(r, falta));
+    clearInterval(t);
+    try { localStorage.setItem('imersao_res', JSON.stringify({ ...b, nome })); } catch {}
+    try { fbq('track', 'Lead', { content_name: 'Imersão da Virada' }); } catch {}
+    resultado(b);
+  } catch (err) {
+    clearInterval(t);
+    mostrar('quiz'); render();
+    setTimeout(() => { const el = $('#erro'); if (el) el.innerHTML = `<div class="erro" role="alert">${esc(err.message || 'Falhou a conexão. Tente de novo.')}</div>`; }, 50);
+  }
+}
+
+function radar(n) {
+  const ord = ['dinheiro', 'rotina', 'corpo', 'mente', 'renda'], C = 170, R = 120;
+  const pt = (k, v) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; return [C + Math.cos(a) * R * v, C + Math.sin(a) * R * v]; };
+  const anel = v => ord.map((_, k) => pt(k, v).join(',')).join(' ');
+  const forma = ord.map((p, k) => pt(k, Math.max(.06, (n[p] || 0) / 100)).join(',')).join(' ');
+  const rot = ord.map((p, k) => { const [x, y] = pt(k, 1.27); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="${HEX[p]}" font-family="Montserrat" font-weight="800" font-size="13">${NOME[p]}</text>`; }).join('');
+  const bol = ord.map((p, k) => { const [x, y] = pt(k, Math.max(.06, (n[p] || 0) / 100)); return `<circle cx="${x}" cy="${y}" r="5" fill="${HEX[p]}"/>`; }).join('');
+  return `<svg viewBox="0 0 340 340" role="img" aria-label="Mapa dos 5 pilares">
+    ${[.25, .5, .75, 1].map(v => `<polygon points="${anel(v)}" fill="none" stroke="rgba(255,255,255,.12)"/>`).join('')}
+    ${ord.map((_, k) => { const [x, y] = pt(k, 1); return `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.1)"/>`; }).join('')}
+    <g class="radar-forma"><polygon points="${forma}" fill="rgba(228,190,120,.22)" stroke="#e4be78" stroke-width="2.5" stroke-linejoin="round"/>${bol}</g>
+    ${rot}</svg>`;
+}
+
+let relogio = null;
+function resultado(b) {
+  mostrar('resultado');
+  const n = b.pilares || {}, ord = ['dinheiro', 'rotina', 'corpo', 'mente', 'renda'];
+  const fraco = ord.reduce((a, c) => (n[c] < n[a] ? c : a), 'dinheiro');
+  const nome = (dados.nome || b.nome || '').split(' ')[0];
+  const ehCurso = !!b.cupom;
+  const feitos = (() => { try { return JSON.parse(localStorage.getItem('imersao_desafio') || '[]'); } catch { return []; } })();
+  const paragrafos = String(b.diagnostico || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+  const presente = ehCurso ? `
+      <div class="presente">
+        <span class="rot">🎁 Seu presente${nome ? ', ' + esc(nome) : ''}</span>
+        <h3>50% OFF no ${esc(b.premioTxt)}</h3>
+        <div class="preco"><s>${esc(b.precoCheio)}</s><b>${esc(b.precoCupom)}</b></div>
+        <div class="relogio" id="relogio">⏳ <span>--:--:--</span></div>
+        <a class="btn btn-ouro" href="${esc(b.link)}">Garantir o meu presente</a>
+        <p class="pequeno" style="margin-top:10px">Cupom pessoal ${esc(b.cupom)}, de uso único. Vale por 48 horas.</p>
+      </div>` : `
+      <div class="presente">
+        <span class="rot">🎁 Seu presente${nome ? ', ' + esc(nome) : ''} · já liberado</span>
+        <h3>30 dias grátis do ${esc(b.premioTxt)}</h3>
+        <p>Entre com o e-mail <b>${esc(b.email)}</b>. Os 30 dias já estão na sua conta.</p>
+        <div class="acoes"><a class="btn btn-ouro" href="${esc(b.link)}" target="_blank" rel="noopener">Abrir o ${esc(b.premioTxt)}</a></div>
+      </div>`;
+  const zapTxt = encodeURIComponent('Fiz a Imersão da Virada e a IA achou o que estava travando a minha vida. Faz a sua, é grátis: https://www.cofredossonhos.com/imersao');
+  $('#res').innerHTML = `
+    <div class="cab-res">
+      <span class="script">${b.repetido ? 'O seu resultado' : 'Pronto' + (nome ? ', ' + esc(nome) : '')}</span>
+      <h1 class="grande">Seu mapa <span class="ouro">da virada</span></h1>
+    </div>
+    <div class="radar-box">${radar(n)}</div>
+    <div class="notas">${ord.map(p => `<div class="nota${p === fraco ? ' fraco' : ''}" style="--c:${HEX[p]}"><b>${n[p] ?? 0}</b><span>${NOME[p]}</span></div>`).join('')}</div>
+    <div class="bloco"><h2>O que está travando</h2><p style="margin-bottom:8px">Ponto mais fraco: <b style="color:${HEX[fraco]}">${NOME[fraco]}</b></p>${paragrafos}</div>
+    <div class="bloco"><h2>A sua rota de renda</h2><div class="rota ouro">${esc(b.rota)}</div>${b.porque ? `<p>${esc(b.porque)}</p>` : ''}</div>
+    ${presente}
+    ${(b.desafio || []).length ? `<div class="bloco"><h2>Seu desafio de 7 dias</h2><p class="pequeno" style="margin-bottom:12px">Uma ação por dia. Marque quando fizer.</p>
+      <ul class="desafio">${b.desafio.map((d, k) => `<li><label><input type="checkbox" data-k="${k}" ${feitos.includes(k) ? 'checked' : ''}><span><small>Dia ${k + 1}</small>${esc(d)}</span></label></li>`).join('')}</ul></div>` : ''}
+    <div class="acoes"><a class="btn btn-vidro" href="https://wa.me/?text=${zapTxt}" target="_blank" rel="noopener">Mandar a imersão para um amigo</a></div>`;
+  document.querySelectorAll('.desafio input').forEach(x => x.onchange = () => {
+    const s = new Set(feitos); x.checked ? s.add(+x.dataset.k) : s.delete(+x.dataset.k);
+    feitos.length = 0; feitos.push(...s);
+    try { localStorage.setItem('imersao_desafio', JSON.stringify(feitos)); } catch {}
+  });
+  clearInterval(relogio);
+  if (ehCurso && b.cupomExpira) {
+    const fim = new Date(b.cupomExpira).getTime();
+    const tick = () => {
+      const s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
+      const el = document.querySelector('#relogio span'); if (!el) return;
+      el.textContent = s ? `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} para o cupom vencer` : 'Cupom vencido';
+    };
+    tick(); relogio = setInterval(tick, 1000);
+  }
+}
+
+// quem já fez volta direto para o resultado
+try { const salvo = JSON.parse(localStorage.getItem('imersao_res') || 'null'); if (salvo && salvo.premio) resultado(salvo); } catch {}
+})();
+</script>
+</body>
+</html>
