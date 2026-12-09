@@ -126,6 +126,7 @@ input,select{font:inherit;font-size:16px;color:var(--gelo);background:var(--noit
 .layouts button[aria-pressed="true"]{border-color:var(--ouro);color:var(--ouro)}
 @media (max-width:420px){.estudio{grid-template-columns:120px 1fr}}
 .so-pc{display:none}
+nav.abas .so-pc-flex{display:none}
 .estudio.pc{grid-template-columns:1fr}
 .estudio.pc canvas{aspect-ratio:16/9}
 
@@ -222,6 +223,7 @@ canvas.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
   nav.abas .guardar{order:-1;width:auto;height:auto;margin:0 0 14px;border-radius:14px;padding:14px;justify-content:center;font-size:15px;box-shadow:none}
   nav.abas .guardar:hover{background:#ecd3a1;color:var(--ouro-tinta)}
   .so-pc{display:inline}
+  nav.abas .so-pc-flex{display:flex}
   .topo{padding-block:26px 10px}
   section.tela{gap:22px}
   #t-inicio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;column-gap:24px}
@@ -255,6 +257,41 @@ canvas.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
 .ind-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .ind-tag.ok{background:rgba(127,224,201,.12);color:var(--aurora)}.ind-tag.ruim{background:rgba(239,141,141,.12);color:var(--perigo)}.ind-tag.espera{background:rgba(226,196,138,.14);color:var(--ouro)}
 .ind-msg{min-height:20px;font-size:14px;color:var(--ouro);margin:0}
+
+/* ===== Jornada (5 pilares) ===== */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ardosia);border:1px solid var(--linha);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--nevoa);padding:9px 6px;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--cartao);color:var(--gelo);box-shadow:0 0 0 1px var(--linha)}
+.jr-topo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.jr-topo .sequencia{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--ouro);font-size:14px;white-space:nowrap}
+.jr-topo .sequencia svg{width:18px;height:18px}
+.jr-radar{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
+.jr-radar svg{width:100%;max-width:300px;height:auto;overflow:visible}
+.jr-legenda{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--nevoa)}
+.jr-legenda i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.jr-notas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
+.jr-notas button{flex-direction:column;gap:0;padding:8px 2px;border-radius:12px;background:var(--noite);border:1px solid var(--linha);min-width:0}
+.jr-notas button b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--c)}
+.jr-notas button span{font-size:11px;color:var(--nevoa);font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.jr-notas button.fraco{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.jr-foco{border-left:3px solid var(--c)!important}
+.jr-hab{display:flex;flex-direction:column;gap:8px}
+.jr-hab button{justify-content:flex-start;text-align:left;gap:12px;border-radius:14px;background:var(--noite);padding:12px;min-height:52px;font-weight:600;width:100%}
+.jr-hab button .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center}
+.jr-hab button .ck svg{width:15px;height:15px;stroke:var(--noite);stroke-width:3;fill:none;opacity:0}
+.jr-hab button[aria-pressed="true"] .ck{background:var(--c)}
+.jr-hab button[aria-pressed="true"] .ck svg{opacity:1}
+.jr-hab button .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.jr-hab button .tx small{font-size:12px;color:var(--nevoa);font-weight:600}
+.jr-hab button .st{flex:none;font-size:12px;color:var(--nevoa);font-weight:700}
+.jr-pil{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--c);margin-top:4px}
+.jr-des{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.jr-dicas p{margin:0;font-size:15px;line-height:1.5}
+.jr-rota{font-family:var(--display);font-size:23px;line-height:1.2;color:var(--ouro)}
+.jr-produtos{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.jr-produtos a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--noite);border:1px solid var(--linha);color:var(--gelo);text-decoration:none;font-weight:700}
+.jr-produtos a span{font-size:12.5px;color:var(--nevoa);font-weight:500}
+.jr-dia{font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--noite);border:1px solid var(--linha)}
 </style>
 
 <div class="app" id="app">
@@ -286,14 +323,21 @@ canvas.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
 
   <!-- COFRES -->
   <section class="tela" id="t-cofres" hidden>
+    <div class="seg" role="group" aria-label="Cofres ou wallpaper"><button data-aba="cofres" aria-pressed="true">Minhas conquistas</button><button data-aba="estudio" aria-pressed="false">Wallpaper</button></div>
     <div class="linha"><h2>Minhas conquistas</h2><span class="fraco num" id="contCofres"></span></div>
     <div class="pilha" id="listaCofres"></div>
   </section>
 
   <!-- ESTÚDIO -->
   <section class="tela" id="t-estudio" hidden>
+    <div class="seg" role="group" aria-label="Cofres ou wallpaper"><button data-aba="cofres" aria-pressed="false">Minhas conquistas</button><button data-aba="estudio" aria-pressed="true">Wallpaper</button></div>
     <div><h2>Estúdio de wallpaper</h2><p class="fraco" style="margin-top:4px">Sua conquista na tela de bloqueio, em 4K. Toda vez que pegar o celular, você lembra por que está guardando.</p></div>
     <div class="cartao" id="estudioCorpo"></div>
+  </section>
+
+  <!-- JORNADA -->
+  <section class="tela" id="t-jornada" hidden>
+    <div id="jornadaCorpo" class="pilha" style="display:flex;flex-direction:column;gap:18px"></div>
   </section>
 
   <!-- MAIS -->
@@ -305,13 +349,16 @@ canvas.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
 <nav class="abas" aria-label="Navegação">
   <div class="dentro">
     <button data-aba="inicio" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Início</button>
-    <button data-aba="cofres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/><circle cx="12" cy="11" r="1.8"/><path d="M11.2 12.6h1.6l.5 3.2h-2.6z"/></svg>Cofres</button>
+    <button data-aba="jornada"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Jornada</button>
     <button class="guardar" data-acao="guardar" aria-label="Guardar dinheiro"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="so-pc">Guardar dinheiro</span></button>
-    <button data-aba="estudio"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 15l2-2 2 2 2-3"/><path d="M10.5 18.5h3"/></svg>Estúdio</button>
+    <button data-aba="cofres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/><circle cx="12" cy="11" r="1.8"/><path d="M11.2 12.6h1.6l.5 3.2h-2.6z"/></svg>Cofres</button>
+    <button data-aba="estudio" class="so-pc-flex"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 15l2-2 2 2 2-3"/><path d="M10.5 18.5h3"/></svg>Estúdio</button>
+    
     <button data-aba="mais"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>Mais</button>
   </div>
 </nav>
 <div id="camadas"></div>
+<script src="tour.js?v=1"></script><script src="salve-app.js?v=1"></script>
 
 <script>
 /* ===================== CONFIGURAÇÃO =====================
@@ -567,13 +614,16 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
 
   /* ===================== ESTADO ===================== */
   const lembretesPadrao = () => ({ reserva:true, diaReserva:5, desafio:true, diaDesafio:0, motivacao:7, motDiaria:true, horaMotivacao:8, progresso:true, alertasGasto:true, pushEventos:true });
-  const vazio = () => ({ versao:2, onboarding:false, cofres:[], movs:[], d30:[], desafio30:{inicio:null}, d52:{base:5,feitas:[]}, dividas:[], marcos:{}, lembretes:lembretesPadrao(), perfil:null });
+  const jornadaVazia = () => ({ hab:{}, des:{}, imersao:null });
+  const vazio = () => ({ versao:2, onboarding:false, cofres:[], movs:[], d30:[], desafio30:{inicio:null}, d52:{base:5,feitas:[]}, dividas:[], marcos:{}, lembretes:lembretesPadrao(), perfil:null, jornada:jornadaVazia() });
   let S = vazio();
   // Desafio de 30 dias: começa no dia em que a pessoa decide entrar.
   function normalizar(){
     if(S.lembretes && !S.lembretes.motDiaria){ if(S.lembretes.motivacao) S.lembretes.motivacao=7; S.lembretes.motDiaria=true; } // Premium: motivação todo dia
     if(!S.desafio30){ S.desafio30={inicio:null}; S.d30=[]; } // dados antigos (calendário corrido) são descartados
     S.d30 = (S.d30||[]).filter(d=>S.desafio30.inicio && d>=S.desafio30.inicio);
+    if(!S.jornada||typeof S.jornada!=='object') S.jornada=jornadaVazia();
+    S.jornada.hab=S.jornada.hab||{}; S.jornada.des=S.jornada.des||{}; if(S.jornada.imersao===undefined) S.jornada.imersao=null;
   }
   function diasDesafio(){ if(!S.desafio30.inicio) return []; const b=new Date(S.desafio30.inicio+'T12:00:00'); return Array.from({length:30},(_,i)=>{ const d=new Date(b); d.setDate(b.getDate()+i); return dataLocal(d); }); }
   function diaDoDesafio(){ if(!S.desafio30.inicio) return 0; return Math.floor((Date.parse(hoje()+'T12:00:00')-Date.parse(S.desafio30.inicio+'T12:00:00'))/864e5)+1; }
@@ -894,6 +944,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
         ${ST.modo==='premium'||ST.modo==='teste'?'':`<button data-acao="cupom"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left"><span>Tenho um cupom</span><span class="nota" style="font-weight:500">7 dias de Premium grátis</span></span></button>`}
         ${MODO_REAL?it('indicar','Indique e ganhe','20% na adesão e 15% todo mês de quem assinar pelo seu link',false):''}
         ${it('planos','Meu plano',P().nome+(planoAtual==='entrada'?' · conheça o Premium':''),false)}
+        <button data-acao="rever-tour"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left"><span>Como usar o app</span><span class="nota" style="font-weight:500">Mostrar de novo o que faz cada botão</span></span></button>
         ${it('conta','Conta',MODO_REAL?(Dados.usuario?.email||'Entrar'):'Modo demonstração',false)}
       </div>`;
       return;
@@ -981,7 +1032,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
   function renderDesafios(corpo,voltar){
     const b=S.d52.base, total=1378*b, feito=S.d52.feitas.reduce((a,w)=>a+w*b,0);
     const dias=diasDesafio(), h=hoje();
-    corpo.innerHTML=`${voltar}<h2>Desafios</h2>
+    corpo.innerHTML=`${voltar}<h2>Desafios</h2><button class="vazado" data-aba="jornada" style="align-self:flex-start">Mais desafios na Jornada: renda, leitura e R$ 5 por dia</button>
       <div class="cartao"><div class="linha"><h3>30 dias sem gasto por impulso</h3><span class="num fraco">${S.d30.length}/30</span></div>
         <p class="nota">Marque os dias em que você não gastou por impulso: delivery por preguiça, compra fora do plano, assinatura esquecida.</p>
         ${!dias.length?`<button class="ouro" data-acao="d30-comecar">Começar hoje</button>`:`<p class="nota">Começou em ${new Date(S.desafio30.inicio+'T12:00:00').toLocaleDateString('pt-BR')}. Dá para marcar hoje e os dias que passaram; os próximos liberam no dia.</p>
@@ -1412,6 +1463,156 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
     });
   }
 
+  /* ===================== JORNADA: 5 pilares, hábitos, desafios e rota de renda ===================== */
+  const PIL = ['dinheiro','rotina','corpo','mente','renda'];
+  const PIL_COR = { dinheiro:'#e4be78', rotina:'#8fb8ff', corpo:'#7fe0b0', mente:'#c9a2ff', renda:'#ff9f7a' };
+  const PIL_NOME = { dinheiro:'Dinheiro', rotina:'Rotina', corpo:'Corpo', mente:'Mente', renda:'Renda' };
+  const HABITOS = [
+    { id:'d1', p:'dinheiro', t:'Anotei o que gastei hoje', s:'Em Mais › Entradas e saídas' },
+    { id:'d2', p:'dinheiro', t:'Não gastei por impulso', s:'Nada de compra fora do plano' },
+    { id:'r1', p:'rotina', t:'Acordei no horário que planejei', s:'Sem apertar o soneca' },
+    { id:'r2', p:'rotina', t:'Deixei o dia de amanhã planejado', s:'3 tarefas mais importantes' },
+    { id:'c1', p:'corpo', t:'Me movimentei 20 minutos', s:'Treino, caminhada ou alongamento' },
+    { id:'c2', p:'corpo', t:'Bebi água ao longo do dia', s:'Garrafa sempre por perto' },
+    { id:'m1', p:'mente', t:'Li 10 páginas', s:'Livro, não feed' },
+    { id:'m2', p:'mente', t:'10 minutos sem celular', s:'Pensando no seu sonho e no próximo passo' },
+    { id:'n1', p:'renda', t:'Fiz 1 ação da minha rota de renda', s:'Um passo pequeno, mas todo dia' },
+    { id:'n2', p:'renda', t:'Aprendi algo que gera dinheiro', s:'Uma aula, um vídeo, um teste' }
+  ];
+  const ROTA_GENERICA = ['Escreva qual renda extra você quer ter e quanto por mês','Liste 3 coisas que você sabe fazer e que alguém pagaria','Encontre 3 pessoas que já ganham dinheiro com isso e anote o que elas fazem','Crie o perfil ou a conta onde você vai vender','Publique a sua primeira oferta ou o seu primeiro post','Mostre para 5 pessoas que podem comprar','Anote o que funcionou e repita amanhã'];
+  const DESAFIOS_J = {
+    renda7:   { nome:'7 dias da rota de renda', dias:7, p:'renda', txt:'Uma ação por dia para tirar a sua renda extra do papel.' },
+    leitura21:{ nome:'21 dias de leitura', dias:21, p:'mente', txt:'10 páginas por dia. Em 21 dias, a leitura vira hábito.' },
+    guarda5:  { nome:'30 dias guardando R$ 5', dias:30, p:'dinheiro', txt:'R$ 5 por dia vão direto para a sua conquista. No fim são R$ 150 guardados.' }
+  };
+  const DICAS = [
+    'Antes de comprar algo que não estava no plano, espere 24 horas. Se ainda fizer sentido amanhã, compre sem culpa.',
+    'Separe o dinheiro do sonho no dia em que o salário cai, antes de pagar qualquer outra coisa.',
+    'Revise as assinaturas do mês: streaming, apps e serviços que você não usa há 30 dias podem sair hoje.',
+    'Vá ao mercado com lista e depois de comer. Fome e falta de lista aumentam a compra por impulso.',
+    'Compare o preço por quilo ou por litro, não o preço da embalagem.',
+    'Delivery da semana: troque 1 pedido por uma refeição feita em casa e mande a diferença para o cofre.',
+    'Desative o cartão salvo nos apps de compra. Ter que digitar de novo dá tempo de pensar.',
+    'Quando receber um dinheiro extra, decida o destino dele no mesmo dia, antes que ele suma.',
+    'Pague primeiro a dívida com o juro mais alto; o plano de dívidas em Mais mostra a ordem.',
+    'Tire as notificações de promoção do celular. Oferta que você não vê não vira gasto.',
+    'Leve marmita 2 vezes por semana e veja quanto sobra no fim do mês.',
+    'Antes de parcelar, some todas as parcelas que já estão no seu cartão.',
+    'Troque marcas por versões mais baratas em 3 itens do mercado e compare se faz falta.',
+    'Tenha um valor fixo para o lazer do mês. Gastou dentro dele, aproveitou sem culpa.',
+    'Venda algo parado em casa e mande o valor direto para uma conquista.',
+    'Confira a conta de luz: aparelhos em modo de espera e banho longo pesam todo mês.',
+    'Combine com quem mora com você um dia por semana sem gastar nada.',
+    'Anote cada gasto pequeno por 7 dias. O café e o lanche somados costumam surpreender.',
+    'Deixe a reserva de emergência numa conta separada da que você usa no dia a dia.',
+    'Antes de comprar, converta o preço em horas de trabalho. Ainda vale?'
+  ];
+  const PRODUTOS_ROTA = [
+    { re:/tiktok|achadinh|produto|afiliad/i, nome:'Frankenstein', sub:'Transforma 1 vídeo seu em dezenas de vídeos de venda', link:'https://frankenstein.thebestia.com.br' },
+    { re:/p[aá]gina|sem aparecer|instagram|dark/i, nome:'Fábrica Dark', sub:'A IA cria os posts de uma página que vende sem você aparecer', link:'https://fabricadarkia.com' },
+    { re:/m[aá]quina|afiliad|personagem|caminho/i, nome:'The Vault', sub:'Todos os cursos e as 3 ferramentas para testar qual rota combina com você', link:'https://www.cofredossonhos.com/vault' }
+  ];
+  const diasAntes = n => { const d=new Date(); d.setDate(d.getDate()-n); return dataLocal(d); };
+  const Jornada = {
+    foco:null, buscando:false,
+    feito(h,d){ return (S.jornada.hab[h]||[]).includes(d||hoje()); },
+    marcar(h){ const d=hoje(), l=S.jornada.hab[h]||[]; const ja=l.includes(d);
+      S.jornada.hab[h] = ja ? l.filter(x=>x!==d) : l.concat(d).filter(x=>x>=diasAntes(120));
+      Dados.salvar(); renderJornada();
+      if(!ja){ const n=HABITOS.filter(x=>this.feito(x.id)).length; if(n===HABITOS.length) celebrar('Dia completo','Os 10 hábitos de hoje feitos. É assim que a virada acontece.'); else if(navigator.vibrate) navigator.vibrate(12); } },
+    // força de cada pilar = hábitos dele feitos nos últimos 7 dias (0 a 100)
+    notas(){ const o={}; PIL.forEach(p=>{ const hs=HABITOS.filter(h=>h.p===p); let n=0; for(let i=0;i<7;i++){ const d=diasAntes(i); hs.forEach(h=>{ if(this.feito(h.id,d)) n++; }); } o[p]=Math.round(n/(hs.length*7)*100); }); return o; },
+    fraco(n){ const im=(S.jornada.imersao&&S.jornada.imersao.pilares)||{}; return PIL.reduce((a,c)=>(n[c]<n[a]||(n[c]===n[a]&&(im[c]??101)<(im[a]??101)))?c:a,PIL[0]); },
+    diaVencido(d){ return HABITOS.filter(h=>this.feito(h.id,d)).length>=3; },
+    sequencia(){ let i=this.diaVencido(hoje())?0:1, n=0; while(i<400 && this.diaVencido(diasAntes(i))){ n++; i++; } return n; },
+    seqHab(h){ let i=this.feito(h)?0:1, n=0; while(i<130 && this.feito(h,diasAntes(i))){ n++; i++; } return n; },
+    diaDes(id){ const x=S.jornada.des[id]; if(!x||!x.inicio) return 0; return Math.floor((Date.parse(hoje()+'T12:00:00')-Date.parse(x.inicio+'T12:00:00'))/864e5)+1; },
+    comecar(id){ if(!DESAFIOS_J[id]) return; S.jornada.des[id]={inicio:hoje(),feitos:[]}; Dados.salvar(); renderJornada(); aviso(DESAFIOS_J[id].nome+': dia 1!'); },
+    marcarDia(id,dia){ const x=S.jornada.des[id], D=DESAFIOS_J[id]; dia=+dia; if(!x||!D||dia<1||dia>D.dias||dia>this.diaDes(id)) return;
+      const ja=x.feitos.includes(dia); x.feitos = ja ? x.feitos.filter(k=>k!==dia) : x.feitos.concat(dia);
+      if(id==='guarda5' && !ja){ const c=S.cofres.find(c=>c.guardado<c.meta)||S.cofres[0]; if(c){ Dados.salvar(); mover(c,5); } }
+      if(id==='leitura21' && dia===this.diaDes(id)){ const l=S.jornada.hab.m1||[]; if(!ja && !l.includes(hoje())) S.jornada.hab.m1=l.concat(hoje()); }
+      Dados.salvar(); renderJornada(); if(!ja && x.feitos.length===D.dias) celebrar(D.nome+' concluído','Você foi até o fim. Isso é disciplina de quem conquista.'); },
+    // resultado da Imersão da Virada: primeiro deste aparelho (mesmo site), depois da conta (servidor)
+    async buscarImersao(forcar){
+      const local=(()=>{ try{ return JSON.parse(localStorage.getItem('imersao_res3')||'null'); }catch(e){ return null; } })();
+      if(local && local.pilares && !S.jornada.imersao){ S.jornada.imersao={ pilares:local.pilares, rota:local.rota||'', porque:local.porque||'', desafio:local.desafio||[], fraco:local.fraco||'', feito_em:new Date().toISOString() }; Dados.salvar(); renderJornada(); }
+      if(!MODO_REAL || !Dados.sb || this.buscando || (S.jornada.imersao && !forcar)) return;
+      this.buscando=true;
+      try{ const { data } = await Dados.sb.auth.getSession(); const tk=data&&data.session&&data.session.access_token; if(!tk) return;
+        const r=await fetch('https://thebestia.com.br/api/imersao/minha',{ headers:{ Authorization:'Bearer '+tk } }); const j=await r.json().catch(()=>({}));
+        if(j && j.achou){ S.jornada.imersao={ pilares:j.pilares||{}, rota:j.rota||'', porque:j.porque||'', desafio:j.desafio||[], fraco:j.fraco||'', feito_em:j.feito_em }; Dados.salvar(); renderJornada(); if(forcar) aviso('Resultado da Imersão trazido para o app'); }
+        else if(forcar) aviso('Não achamos a sua Imersão neste e-mail. Faça agora, leva 3 minutos.');
+      }catch(e){ if(forcar) aviso('Não deu para buscar agora. Tente de novo.'); } finally{ this.buscando=false; }
+    }
+  };
+  function radarJornada(n, im){
+    const C=150, R=104, pt=(k,v)=>{ const a=-Math.PI/2+k*2*Math.PI/5; return [C+Math.cos(a)*R*v, C+Math.sin(a)*R*v]; };
+    const anel=v=>PIL.map((_,k)=>pt(k,v).map(x=>x.toFixed(1)).join(',')).join(' ');
+    const forma=o=>PIL.map((p,k)=>pt(k,Math.max(.06,(o[p]||0)/100)).map(x=>x.toFixed(1)).join(',')).join(' ');
+    return `<svg viewBox="0 0 300 300" role="img" aria-label="Mapa dos 5 pilares">
+      ${[.25,.5,.75,1].map(v=>`<polygon points="${anel(v)}" fill="none" stroke="rgba(255,255,255,.12)"/>`).join('')}
+      ${PIL.map((_,k)=>{ const [x,y]=pt(k,1); return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.08)"/>`; }).join('')}
+      ${im?`<polygon points="${forma(im)}" fill="none" stroke="#9aa6be" stroke-width="1.5" stroke-dasharray="4 4"/>`:''}
+      <polygon points="${forma(n)}" fill="rgba(226,196,138,.18)" stroke="#e2c48a" stroke-width="2.2" stroke-linejoin="round"/>
+      ${PIL.map((p,k)=>{ const [x,y]=pt(k,Math.max(.06,(n[p]||0)/100)); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${PIL_COR[p]}"/>`; }).join('')}
+      ${PIL.map((p,k)=>{ const [x,y]=pt(k,1.2); return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${PIL_COR[p]}" font-family="Manrope,system-ui,sans-serif">${PIL_NOME[p]}</text>`; }).join('')}
+    </svg>`;
+  }
+  const checkSvg = () => '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function renderJornada(){
+    const corpo=document.getElementById('jornadaCorpo'); if(!corpo || !S.jornada) return;
+    const n=Jornada.notas(), im=S.jornada.imersao, imN=im&&im.pilares&&Object.keys(im.pilares).length?im.pilares:null;
+    const fraco=Jornada.fraco(n), foco=Jornada.foco||fraco, seq=Jornada.sequencia(), feitosHoje=HABITOS.filter(h=>Jornada.feito(h.id)).length;
+    const nome=primeiroNome();
+    const habBtn=h=>{ const f=Jornada.feito(h.id), sq=Jornada.seqHab(h.id); return `<button data-acao="jr-hab" data-h="${h.id}" aria-pressed="${f}" style="--c:${PIL_COR[h.p]}"><span class="ck">${checkSvg()}</span><span class="tx">${esc(h.t)}<small>${esc(h.s)}</small></span>${sq>1?`<span class="st">${sq} dias</span>`:''}</button>`; };
+    const ordem=[foco,...PIL.filter(p=>p!==foco)];
+    const fogo='<svg viewBox="0 0 24 24" fill="#e2c48a"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2C17.6 10.9 19 13.3 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.6 9.6 8.4 12 2z"/></svg>';
+    const dica=DICAS[Math.floor(Date.parse(hoje()+'T12:00:00')/864e5)%DICAS.length];
+    const desCard=id=>{ const D=DESAFIOS_J[id], x=S.jornada.des[id], dia=Jornada.diaDes(id);
+      if(!x||!x.inicio) return `<div class="cartao" style="--c:${PIL_COR[D.p]}"><span class="jr-pil">${PIL_NOME[D.p]}</span><h3>${esc(D.nome)}</h3><p class="nota" style="margin:0">${esc(D.txt)}${id==='guarda5'&&!S.cofres.length?' Crie uma conquista para o valor ir direto para ela.':''}</p><button class="ouro" data-acao="jr-des-comecar" data-d="${id}">Começar hoje</button></div>`;
+      const fim=dia>D.dias, k=Math.min(dia,D.dias);
+      const passos=id==='renda7'?((im&&im.desafio&&im.desafio.length>=7)?im.desafio:ROTA_GENERICA):null;
+      return `<div class="cartao" style="--c:${PIL_COR[D.p]}"><span class="jr-pil">${PIL_NOME[D.p]}</span><div class="linha"><h3>${esc(D.nome)}</h3><span class="num fraco">${x.feitos.length}/${D.dias}</span></div>
+        <div class="barra"><i style="width:${x.feitos.length/D.dias*100}%"></i></div>
+        ${passos&&!fim?`<div class="jr-dia"><b>Dia ${k}:</b> ${esc(String(passos[k-1]||'').replace(/^./,m=>m.toUpperCase()))}</div>`:''}
+        ${fim?`<p class="nota" style="margin:0">Terminou: ${x.feitos.length} de ${D.dias} dias feitos.</p><button class="vazado mini" data-acao="jr-des-comecar" data-d="${id}" style="align-self:flex-start">Começar de novo</button>`
+          :`<div class="casas">${Array.from({length:D.dias},(_,i)=>i+1).map(d=>`<button data-acao="jr-des" data-d="${id}" data-dia="${d}" aria-pressed="${x.feitos.includes(d)}" ${d>dia?'disabled':''} style="${d===dia?'outline:2px solid var(--aurora);outline-offset:1px;':''}">${id==='guarda5'?brl(5):'Dia '+d}</button>`).join('')}</div>
+            <p class="nota" style="margin:0">${id==='guarda5'?'Cada dia marcado soma R$ 5 na sua conquista ativa.':'Dá para marcar hoje e os dias que passaram.'}</p>`}</div>`; };
+    const d30=S.desafio30.inicio?(diaDoDesafio()>30?`Concluído: ${S.d30.length}/30`:`Dia ${diaDoDesafio()} de 30 · ${S.d30.length} marcados`):'Ainda não começou';
+    const prod=im&&im.rota?PRODUTOS_ROTA.find(x=>x.re.test(im.rota)):null;
+    corpo.innerHTML=`
+      <div class="jr-topo"><div><span class="sobre">Sua jornada</span><h2>${nome?esc(nome)+', a':'A'} virada é diária</h2></div><span class="sequencia" aria-label="Dias seguidos">${fogo}${seq} ${seq===1?'dia':'dias'}</span></div>
+      <div class="cartao jr-radar">
+        ${radarJornada(n, imN)}
+        <div class="jr-legenda"><span><i style="background:var(--ouro)"></i>Seus últimos 7 dias</span>${imN?`<span><i style="background:repeating-linear-gradient(90deg,#9aa6be 0 4px,transparent 4px 7px)"></i>Na Imersão</span>`:''}</div>
+        <div class="jr-notas">${PIL.map(p=>`<button data-acao="jr-pilar" data-p="${p}" class="${p===fraco?'fraco':''}" style="--c:${PIL_COR[p]}" aria-pressed="${p===foco}"><b>${n[p]}</b><span>${PIL_NOME[p]}</span></button>`).join('')}</div>
+        <p class="nota" style="margin:0;text-align:center">Cada hábito feito fortalece o pilar. ${seq?'':'Faça 3 hábitos hoje para começar a sua sequência.'}</p>
+      </div>
+      <div class="cartao jr-foco" style="--c:${PIL_COR[foco]}">
+        <div class="linha"><h3>Hábitos de hoje</h3><span class="num fraco">${feitosHoje}/${HABITOS.length}</span></div>
+        <p class="nota" style="margin:0">${foco===fraco?`Foco de hoje: <b style="color:${PIL_COR[fraco]}">${PIL_NOME[fraco]}</b>, o seu pilar mais fraco agora.`:`Mostrando primeiro: <b style="color:${PIL_COR[foco]}">${PIL_NOME[foco]}</b>.`}</p>
+        <div class="jr-hab">${ordem.map(p=>`<span class="jr-pil" style="--c:${PIL_COR[p]}">${PIL_NOME[p]}</span>${HABITOS.filter(h=>h.p===p).map(habBtn).join('')}`).join('')}</div>
+      </div>
+      <div class="cartao">
+        <span class="sobre">Sua rota de renda</span>
+        ${im&&im.rota?`<div class="jr-rota">${esc(im.rota)}</div>${im.porque?`<p class="nota" style="margin:0">${esc(im.porque)}</p>`:''}
+          ${prod?`<div class="jr-produtos"><a href="${prod.link}" target="_blank" rel="noopener">${esc(prod.nome)}<span>${esc(prod.sub)}</span></a></div>`:''}`
+        :`<p style="margin:0">Descubra qual renda extra combina com você. A Imersão da Virada mapeia os 5 pilares da sua vida em 3 minutos e mostra a sua rota.</p>
+          <a class="btn ouro" href="/imersao/" target="_blank" rel="noopener">Fazer a Imersão grátis</a>
+          ${MODO_REAL?`<button class="vazado mini" data-acao="jr-imersao" style="align-self:flex-start">Já fiz: trazer o meu resultado</button>`:''}
+          <div class="jr-produtos">${PRODUTOS_ROTA.map(x=>`<a href="${x.link}" target="_blank" rel="noopener">${esc(x.nome)}<span>${esc(x.sub)}</span></a>`).join('')}</div>`}
+      </div>
+      <div><h3>Desafios</h3></div>
+      <div class="jr-des">
+        ${desCard('renda7')}
+        <div class="cartao" style="--c:${PIL_COR.dinheiro}"><span class="jr-pil">Dinheiro</span><div class="linha"><h3>30 dias sem gasto por impulso</h3></div><p class="nota" style="margin:0">${d30}</p><button class="vazado mini" data-acao="jr-d30" style="align-self:flex-start">Abrir desafio</button></div>
+        ${desCard('guarda5')}
+        ${desCard('leitura21')}
+      </div>
+      <div class="cartao jr-dicas"><span class="sobre">Dica de economia do dia</span><p>${esc(dica)}</p></div>`;
+  }
+
   /* ===================== NAVEGAÇÃO E EVENTOS ===================== */
   /* voltar do celular = aba anterior / fecha a janela aberta (padrão de app), não sai do app */
   let abaHist=null, voltandoHist=false, fechandoHist=false;
@@ -1428,9 +1629,10 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
       addEventListener('touchend',e=>{ if(x0===null) return; const t=e.changedTouches[0]; if(t.clientX-x0>80 && Math.abs(t.clientY-y0)<60 && history.state && history.state.d>0) history.back(); x0=null; },{passive:true}); }
   })();
   function irAba(a){ marcarAba(a); document.querySelectorAll('section.tela').forEach(s=>s.hidden=s.id!=='t-'+a);
-    document.querySelectorAll('nav.abas [data-aba]').forEach(b=>{ if(b.dataset.aba===a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    const naNav=(a==='estudio'&&!matchMedia('(min-width:1000px)').matches)?'cofres':a; document.querySelectorAll('nav.abas [data-aba]').forEach(b=>{ if(b.dataset.aba===naNav) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    if(a==='jornada'){ renderJornada(); Jornada.buscarImersao(); }
     if(a==='mais' && telaMais!=='menu'){ /* mantém subtela */ } scrollTo(0,0); try{ sessionStorage.setItem('cofre2-aba',a); }catch(e){} }
-  function renderTudo(){ normalizar(); renderTopo(); renderInicio(); renderCofres(); renderEstudio(); renderMais(); preCarregarFundos(); }
+  function renderTudo(){ normalizar(); renderTopo(); renderInicio(); renderCofres(); renderEstudio(); renderMais(); renderJornada(); preCarregarFundos(); }
 
   document.addEventListener('click', e=>{
     const b=e.target.closest('[data-aba],[data-acao]'); if(!b) return;
@@ -1471,6 +1673,13 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
       case 'testar-notif': { const c=S.cofres.find(x=>x.guardado<x.meta)||S.cofres[0]; const tipo=c?'reservaMensal':'motivacao';
         if(MODO_REAL && Dados.pushAtivo){ const m=montarMensagem(tipo,varsCofre(c)); Dados.pushEvento('teste', m); aviso('Bloqueie a tela: a notificação chega em uns 6 segundos'); }
         else notificar(tipo, varsCofre(c)); break; }
+      case 'jr-hab': Jornada.marcar(b.dataset.h); break;
+      case 'jr-pilar': Jornada.foco=b.dataset.p; renderJornada(); break;
+      case 'jr-des-comecar': Jornada.comecar(b.dataset.d); break;
+      case 'jr-des': Jornada.marcarDia(b.dataset.d, b.dataset.dia); break;
+      case 'rever-tour': irAba('inicio'); setTimeout(()=>tourCofre(true),350); break;
+      case 'jr-d30': telaMais='desafios'; renderMais(); irAba('mais'); break;
+      case 'jr-imersao': Jornada.buscarImersao(true); break;
       case 'fechar-celebra': document.querySelectorAll('.celebra,.confete').forEach(x=>x.remove()); break;
     }
   });
@@ -1538,10 +1747,35 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
     else if(!(S.perfil&&S.perfil.nome)) pedirPerfil();
     pedirWhats();
     if(S.cofres.length && ST.whats) ofertaDepois();
+    entradaSemAtrito();
   })();
 
+
+  /* ---------- entrada sem atrito: tour dos botões de verdade + "Salve no celular" (padrão de todos os apps) ---------- */
+  const PASSOS_COFRE = [
+    { sel:'nav.abas [data-aba="inicio"]', titulo:'Início', texto:'A sua conquista principal, a frase do dia e o desafio. Tocou aqui, voltou para o começo.' },
+    { sel:'nav.abas [data-aba="jornada"]', titulo:'Jornada', texto:'Os 5 pilares da sua vida: hábitos de cada dia, desafios, a sua rota de renda e uma dica de economia por dia.' },
+    { sel:'nav.abas .guardar', titulo:'Guardar dinheiro', texto:'Separou dinheiro? Toque aqui e marque em qual conquista ele entrou.' },
+    { sel:'nav.abas [data-aba="cofres"]', titulo:'Cofres', texto:'Todas as suas conquistas e o wallpaper do seu sonho em 4K para a tela de bloqueio.' },
+    { sel:'nav.abas [data-aba="mais"]', titulo:'Mais', texto:'Entradas e saídas, lembretes, simulador, plano e conta. O voltar do celular sempre volta para a tela anterior.' }
+  ];
+  const algoAberto = () => !!document.querySelector('#camadas > *, .fundo-folha, .celebra, .tour-balao, .salve-fundo');
+  function tourCofre(forcar){ if(!window.Tour) return; const o={ cor:'#e2c48a' };
+    return forcar ? Tour.reabrir('cofre-menu', PASSOS_COFRE, o) : Tour.iniciar('cofre-menu', PASSOS_COFRE, o); }
+  let salveFeito=false;
+  function salveCofre(){ if(salveFeito || !window.SalveApp || !MODO_REAL || !Dados.usuario) return; salveFeito=true;
+    const temPush='serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    SalveApp.talvez({ chave:'cofre-salve:'+Dados.usuario.id, nome:'o Cofre dos Sonhos', icone:'icone-192-v2.png', cor:'#e2c48a', url:location.origin+'/',
+      motivo:'abre em tela cheia, como um app, e te lembra todo dia da sua conquista e dos seus hábitos.', motivoAviso:'lembrete da reserva, hábito do dia e motivação chegam na tela de bloqueio',
+      temPush: async()=>{ await Dados.verificarPush(); return Dados.pushAtivo; }, ativarNotificacoes: temPush ? async()=>{ await Dados.ativarPush(); renderMais(); } : null, espera:6000 });
+  }
+  function entradaSemAtrito(){ let n=0;
+    const tentar=()=>{ if(!S.cofres.length || !(S.perfil&&S.perfil.nome)){ if(++n<90) setTimeout(tentar,4000); return; }
+      if(document.hidden || algoAberto()){ if(++n<90) setTimeout(tentar,3000); return; }
+      tourCofre(); salveCofre(); };
+    setTimeout(tentar,2500); }
   /* ---------- presença (painel mostra quem está online agora) e aviso de versão nova ---------- */
-  const VERSAO_APP = '20261107c';
+  const VERSAO_APP = '20261208a';
   (() => {
     const presenca = () => { if (document.hidden || !MODO_REAL || !Dados.sb) return;
       if (Dados.usuario && (Dados.usuario.email || '').toLowerCase() === 'produtorts@gmail.com') return; // o dono não conta
