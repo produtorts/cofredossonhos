@@ -113,7 +113,7 @@
       if (a) {
         var href = a.getAttribute('href') || '';
         if (a.hasAttribute('data-comprar')) enviar('checkout', rotulo(a), true);
-        else if (/pay\.kiwify\.com\.br/.test(a.href)) { marcarCheckout(a); enviar('checkout', rotulo(a), true); }
+        else if (/(pay\.kiwify\.com\.br|thebestia\.com\.br\/comprar)/.test(a.href)) { marcarCheckout(a); enviar('checkout', rotulo(a), true); }
         else if (href === '#oferta') enviar('cta_oferta', rotulo(a), true);
         else if (/instagram\.com/.test(href)) enviar('instagram', rotulo(a));
       }
@@ -122,7 +122,7 @@
       var st = e.target.closest && e.target.closest('.story');
       if (st) enviar('story', rotulo(st));
     }, true);
-    setTimeout(function () { document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(marcarCheckout); }, 800);
+    setTimeout(function () { document.querySelectorAll('a[href*="pay.kiwify.com.br"],a[href*="thebestia.com.br/comprar"]').forEach(marcarCheckout); }, 800);
 
     // ---- tempo na página (só conta o tempo com a aba aberta e visível)
     var ativo = 0, desde = Date.now(), visivel = !document.hidden, mandouTempo = false;
