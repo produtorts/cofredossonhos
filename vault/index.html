@@ -892,9 +892,15 @@ Fé • Mentalidade • Disciplina
   function afidGuardado(){ try{ const q=new URLSearchParams(location.search); const novo=(q.get('afid')||'').trim();
     if(/^[A-Za-z0-9_-]{4,40}$/.test(novo)){ localStorage.setItem('tv-afid', JSON.stringify({v:novo,t:Date.now()})); return novo; }
     const g=JSON.parse(localStorage.getItem('tv-afid')||'null'); if(g && g.v && Date.now()-g.t < 60*864e5) return g.v; }catch(_){} return ''; }
+  // afiliado do nosso ecossistema: ?p=codigo fica guardado 30 dias e vai junto para o checkout (lá vira o cookie da venda)
+  function parceiraGuardada(){ try{ const novo=(new URLSearchParams(location.search).get('p')||'').toLowerCase().trim();
+    if(/^[a-z0-9-]{2,30}$/.test(novo)){ localStorage.setItem('tv-p', JSON.stringify({v:novo,t:Date.now()})); return novo; }
+    const g=JSON.parse(localStorage.getItem('tv-p')||'null'); if(g && g.v && Date.now()-g.t < 30*864e5) return g.v; }catch(_){} return ''; }
+  parceiraGuardada();
   function checkoutComOrigem(){ try{ const u=new URL(LINK_CHECKOUT); const q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'].forEach(k=>{ const v=q.get(k); if(v && !u.searchParams.has(k)) u.searchParams.set(k,v); });
     const af=afidGuardado(); if(af && !u.searchParams.has('afid')) u.searchParams.set('afid',af);
+    const pc=parceiraGuardada(); if(pc && !u.searchParams.has('p')) u.searchParams.set('p',pc);
     return u.toString(); }catch(_){ return LINK_CHECKOUT; } }
 
   // botões de entrar
