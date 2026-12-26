@@ -1510,7 +1510,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
   const PRODUTOS_ROTA = [
     { re:/tiktok|achadinh|produto|afiliad/i, nome:'Frankenstein', sub:'Transforma 1 vídeo seu em dezenas de vídeos de venda', link:'https://frankenstein.thebestia.com.br' },
     { re:/p[aá]gina|sem aparecer|instagram|dark/i, nome:'Fábrica Dark', sub:'A IA cria os posts de uma página que vende sem você aparecer', link:'https://fabricadarkia.com' },
-    { re:/m[aá]quina|afiliad|personagem|caminho/i, nome:'The Vault', sub:'Todos os cursos e as 3 ferramentas para testar qual rota combina com você', link:'https://www.cofredossonhos.com/vault' }
+    { re:/m[aá]quina|afiliad|personagem|caminho/i, nome:'Páginas que Pagam', sub:'O curso para criar uma página que vende sem você aparecer', link:'https://fabricadarkia.com/paginasquepagam/' }
   ];
   const diasAntes = n => { const d=new Date(); d.setDate(d.getDate()-n); return dataLocal(d); };
   const Jornada = {
@@ -1775,7 +1775,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
       tourCofre(); salveCofre(); };
     setTimeout(tentar,2500); }
   /* ---------- presença (painel mostra quem está online agora) e aviso de versão nova ---------- */
-  const VERSAO_APP = '20261208a';
+  const VERSAO_APP = '20261226a';
   (() => {
     const presenca = () => { if (document.hidden || !MODO_REAL || !Dados.sb) return;
       if (Dados.usuario && (Dados.usuario.email || '').toLowerCase() === 'produtorts@gmail.com') return; // o dono não conta
