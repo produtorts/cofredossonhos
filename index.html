@@ -1601,9 +1601,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
         <span class="sobre">Sua rota de renda</span>
         ${im&&im.rota?`<div class="jr-rota">${esc(im.rota)}</div>${im.porque?`<p class="nota" style="margin:0">${esc(im.porque)}</p>`:''}
           ${prod?`<div class="jr-produtos"><a href="${prod.link}" target="_blank" rel="noopener">${esc(prod.nome)}<span>${esc(prod.sub)}</span></a></div>`:''}`
-        :`<p style="margin:0">Descubra qual renda extra combina com você. A Imersão da Virada mapeia os 5 pilares da sua vida em 3 minutos e mostra a sua rota.</p>
-          <a class="btn ouro" href="/imersao/" target="_blank" rel="noopener">Fazer a Imersão grátis</a>
-          ${MODO_REAL?`<button class="vazado mini" data-acao="jr-imersao" style="align-self:flex-start">Já fiz: trazer o meu resultado</button>`:''}
+        :`<p style="margin:0">Escolha por onde quer começar a sua renda extra.</p>
           <div class="jr-produtos">${PRODUTOS_ROTA.map(x=>`<a href="${x.link}" target="_blank" rel="noopener">${esc(x.nome)}<span>${esc(x.sub)}</span></a>`).join('')}</div>`}
       </div>
       <div><h3>Desafios</h3></div>
@@ -1778,7 +1776,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
       tourCofre(); salveCofre(); };
     setTimeout(tentar,2500); }
   /* ---------- presença (painel mostra quem está online agora) e aviso de versão nova ---------- */
-  const VERSAO_APP = '20261226a';
+  const VERSAO_APP = '20261226b';
   (() => {
     const presenca = () => { if (document.hidden || !MODO_REAL || !Dados.sb) return;
       if (Dados.usuario && (Dados.usuario.email || '').toLowerCase() === 'produtorts@gmail.com') return; // o dono não conta
