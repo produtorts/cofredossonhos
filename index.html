@@ -361,7 +361,7 @@ canvas.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
   </div>
 </nav>
 <div id="camadas"></div>
-<script src="tour.js?v=1"></script><script src="salve-app.js?v=1"></script>
+<script src="conta-email.js?v=1"></script><script src="tour.js?v=1"></script><script src="salve-app.js?v=1"></script>
 
 <script>
 /* ===================== CONFIGURAÇÃO =====================
@@ -1367,7 +1367,9 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
         if(modo==='criar'){ const w=lerCamposWhats(el,'s'); if(w.erro){ m.textContent=w.erro; return; } lsGravar('cofre2-whats', JSON.stringify(w)); }
         el.querySelectorAll('#fSenha button').forEach(b=>b.disabled=true); m.textContent= modo==='criar'?'Criando sua conta…':'Entrando…';
         try{
-          const r = modo==='criar' ? await Dados.sb.auth.signUp({email, password:senha}) : await Dados.sb.auth.signInWithPassword({email, password:senha});
+          const conta={app:'cofre', email, senha, cor:'#D8B25A', corTexto:'#1a1408'};
+          let r = modo==='criar' ? {data:await ContaEmail.criar(Dados.sb, conta)} : await Dados.sb.auth.signInWithPassword({email, password:senha});
+          if(ContaEmail.naoConfirmado(r.error)) r={data:await ContaEmail.confirmar(Dados.sb, conta)};
           if(r.error) throw r.error;
           Dados.usuario = r.data.user || r.data.session?.user;
           if(!r.data.session){ m.textContent='Conta criada. Confirme pelo e-mail que enviamos e depois toque em Entrar.'; return; }
@@ -1376,6 +1378,7 @@ window.COFRE_CONFIG = window.COFRE_CONFIG || {
           if(!Dados.pushAtivo){ telaMais='lembretes'; renderMais(); irAba('mais'); }
         }catch(err){
           const t=String(err?.message||'');
+          if(err?.codigo){ m.textContent = err.codigo==='cancelado' ? 'Confira o e-mail e toque de novo.' : err.message; return; }
           m.textContent = /invalid login/i.test(t) ? 'E-mail ou senha incorretos. Se ainda não tem conta, toque em Criar conta.' : /already registered|already been registered/i.test(t) ? 'Este e-mail já tem conta. Toque em Entrar.' : /password/i.test(t) ? 'A senha precisa ter pelo menos 6 caracteres.' : 'Não deu certo agora. Confira a internet e tente de novo.';
         } finally { el.querySelectorAll('#fSenha button').forEach(b=>b.disabled=false); } };
     });
