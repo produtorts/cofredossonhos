@@ -4,7 +4,7 @@
 <!-- Página da bio do Inspira tirada do ar em 26/12/2026 (ordem do Yuri). Link antigo leva ao Páginas que Pagam -->
 <script>
 (function(){var q=new URLSearchParams(location.search);q.delete('afid');
-try{if(!q.get('p')){var g=JSON.parse(localStorage.getItem('tv-p')||'null');if(g&&g.v&&Date.now()-g.t<30*864e5)q.set('p',g.v);}}catch(e){}
+try{if(!q.get('p')&&/^(meta|fb|ig|facebook|instagram|tiktok|google)$/i.test(q.get('utm_source') || '') && !!q.get('utm_campaign'))localStorage.removeItem('tv-p');if(!q.get('p')){var g=JSON.parse(localStorage.getItem('tv-p')||'null');if(g&&g.v&&Date.now()-g.t<30*864e5)q.set('p',g.v);}}catch(e){}
 var s=q.toString();location.replace('https://fabricadarkia.com/paginasquepagam/'+(s?'?'+s:''));})();
 </script>
 <meta http-equiv="refresh" content="2;url=https://fabricadarkia.com/paginasquepagam/">
